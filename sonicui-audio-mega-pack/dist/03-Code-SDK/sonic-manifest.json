@@ -1,0 +1,4199 @@
+{
+  "pack": "SonicUI Audio Mega Pack",
+  "version": "1.0.0",
+  "vendor": "RaiTech Digital Studio",
+  "generated": "2026-12-04T06:36:46Z",
+  "format": {
+    "studio": {
+      "container": "PCM WAV",
+      "sampleRate": 48000,
+      "bitDepth": 24,
+      "channels": 2
+    },
+    "web": {
+      "container": "OGG Vorbis",
+      "quality": "5",
+      "sampleRate": 48000,
+      "channels": 2
+    },
+    "peakDb": -1.0
+  },
+  "count": 240,
+  "categories": [
+    {
+      "index": 1,
+      "title": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "count": 30
+    },
+    {
+      "index": 2,
+      "title": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "count": 30
+    },
+    {
+      "index": 3,
+      "title": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "count": 30
+    },
+    {
+      "index": 4,
+      "title": "Success & Completion",
+      "folder": "04-Success",
+      "count": 30
+    },
+    {
+      "index": 5,
+      "title": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "count": 30
+    },
+    {
+      "index": 6,
+      "title": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "count": 30
+    },
+    {
+      "index": 7,
+      "title": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "count": 30
+    },
+    {
+      "index": 8,
+      "title": "Game & Gamification",
+      "folder": "08-Game",
+      "count": 30
+    }
+  ],
+  "sounds": [
+    {
+      "id": "01-001",
+      "slug": "linear-switch",
+      "name": "Linear Switch",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-001-linear-switch.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-001-linear-switch.ogg",
+      "durationMs": 117.0,
+      "peakDb": -1.0,
+      "tags": [
+        "switch",
+        "mechanical",
+        "click",
+        "keycap"
+      ]
+    },
+    {
+      "id": "01-002",
+      "slug": "tactile-switch",
+      "name": "Tactile Switch",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-002-tactile-switch.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-002-tactile-switch.ogg",
+      "durationMs": 127.0,
+      "peakDb": -1.0,
+      "tags": [
+        "switch",
+        "mechanical",
+        "click",
+        "keycap"
+      ]
+    },
+    {
+      "id": "01-003",
+      "slug": "clicky-switch",
+      "name": "Clicky Switch",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-003-clicky-switch.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-003-clicky-switch.ogg",
+      "durationMs": 137.0,
+      "peakDb": -1.0,
+      "tags": [
+        "switch",
+        "mechanical",
+        "click",
+        "keycap"
+      ]
+    },
+    {
+      "id": "01-004",
+      "slug": "silent-switch",
+      "name": "Silent Switch",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-004-silent-switch.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-004-silent-switch.ogg",
+      "durationMs": 102.0,
+      "peakDb": -1.0,
+      "tags": [
+        "switch",
+        "mechanical",
+        "click",
+        "keycap"
+      ]
+    },
+    {
+      "id": "01-005",
+      "slug": "heavy-switch",
+      "name": "Heavy Switch",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-005-heavy-switch.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-005-heavy-switch.ogg",
+      "durationMs": 152.0,
+      "peakDb": -1.0,
+      "tags": [
+        "switch",
+        "mechanical",
+        "click",
+        "keycap"
+      ]
+    },
+    {
+      "id": "01-006",
+      "slug": "optical-switch",
+      "name": "Optical Switch",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-006-optical-switch.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-006-optical-switch.ogg",
+      "durationMs": 97.0,
+      "peakDb": -1.0,
+      "tags": [
+        "switch",
+        "mechanical",
+        "click",
+        "keycap"
+      ]
+    },
+    {
+      "id": "01-007",
+      "slug": "alps-switch",
+      "name": "Alps Switch",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-007-alps-switch.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-007-alps-switch.ogg",
+      "durationMs": 132.0,
+      "peakDb": -1.0,
+      "tags": [
+        "switch",
+        "mechanical",
+        "click",
+        "keycap"
+      ]
+    },
+    {
+      "id": "01-008",
+      "slug": "topre-switch",
+      "name": "Topre Switch",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-008-topre-switch.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-008-topre-switch.ogg",
+      "durationMs": 147.0,
+      "peakDb": -1.0,
+      "tags": [
+        "switch",
+        "mechanical",
+        "click",
+        "keycap"
+      ]
+    },
+    {
+      "id": "01-009",
+      "slug": "glass-tap-soft",
+      "name": "Glass Tap Soft",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-009-glass-tap-soft.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-009-glass-tap-soft.ogg",
+      "durationMs": 342.0,
+      "peakDb": -1.0,
+      "tags": [
+        "glass",
+        "tap",
+        "haptic",
+        "resonant"
+      ]
+    },
+    {
+      "id": "01-010",
+      "slug": "glass-tap-bright",
+      "name": "Glass Tap Bright",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-010-glass-tap-bright.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-010-glass-tap-bright.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "glass",
+        "tap",
+        "haptic",
+        "resonant"
+      ]
+    },
+    {
+      "id": "01-011",
+      "slug": "glass-tap-low",
+      "name": "Glass Tap Low",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-011-glass-tap-low.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-011-glass-tap-low.ogg",
+      "durationMs": 422.0,
+      "peakDb": -1.0,
+      "tags": [
+        "glass",
+        "tap",
+        "haptic",
+        "resonant"
+      ]
+    },
+    {
+      "id": "01-012",
+      "slug": "crystal-tap",
+      "name": "Crystal Tap",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-012-crystal-tap.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-012-crystal-tap.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "glass",
+        "tap",
+        "haptic",
+        "resonant"
+      ]
+    },
+    {
+      "id": "01-013",
+      "slug": "thin-glass-tap",
+      "name": "Thin Glass Tap",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-013-thin-glass-tap.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-013-thin-glass-tap.ogg",
+      "durationMs": 222.0,
+      "peakDb": -1.0,
+      "tags": [
+        "glass",
+        "tap",
+        "haptic",
+        "resonant"
+      ]
+    },
+    {
+      "id": "01-014",
+      "slug": "matte-click",
+      "name": "Matte Click",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-014-matte-click.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-014-matte-click.ogg",
+      "durationMs": 87.0,
+      "peakDb": -1.0,
+      "tags": [
+        "click",
+        "matte",
+        "ui",
+        "damped"
+      ]
+    },
+    {
+      "id": "01-015",
+      "slug": "soft-click",
+      "name": "Soft Click",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-015-soft-click.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-015-soft-click.ogg",
+      "durationMs": 97.0,
+      "peakDb": -1.0,
+      "tags": [
+        "click",
+        "matte",
+        "ui",
+        "damped"
+      ]
+    },
+    {
+      "id": "01-016",
+      "slug": "dry-click",
+      "name": "Dry Click",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-016-dry-click.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-016-dry-click.ogg",
+      "durationMs": 72.0,
+      "peakDb": -1.0,
+      "tags": [
+        "click",
+        "matte",
+        "ui",
+        "damped"
+      ]
+    },
+    {
+      "id": "01-017",
+      "slug": "rubber-click",
+      "name": "Rubber Click",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-017-rubber-click.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-017-rubber-click.ogg",
+      "durationMs": 112.0,
+      "peakDb": -1.0,
+      "tags": [
+        "click",
+        "matte",
+        "ui",
+        "damped"
+      ]
+    },
+    {
+      "id": "01-018",
+      "slug": "wood-tap",
+      "name": "Wood Tap",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-018-wood-tap.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-018-wood-tap.ogg",
+      "durationMs": 452.0,
+      "peakDb": -1.0,
+      "tags": [
+        "wood",
+        "ceramic",
+        "tap",
+        "organic"
+      ]
+    },
+    {
+      "id": "01-019",
+      "slug": "ceramic-tap",
+      "name": "Ceramic Tap",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-019-ceramic-tap.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-019-ceramic-tap.ogg",
+      "durationMs": 622.0,
+      "peakDb": -1.0,
+      "tags": [
+        "wood",
+        "ceramic",
+        "tap",
+        "organic"
+      ]
+    },
+    {
+      "id": "01-020",
+      "slug": "porcelain-tap",
+      "name": "Porcelain Tap",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-020-porcelain-tap.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-020-porcelain-tap.ogg",
+      "durationMs": 502.0,
+      "peakDb": -1.0,
+      "tags": [
+        "wood",
+        "ceramic",
+        "tap",
+        "organic"
+      ]
+    },
+    {
+      "id": "01-021",
+      "slug": "bamboo-tap",
+      "name": "Bamboo Tap",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-021-bamboo-tap.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-021-bamboo-tap.ogg",
+      "durationMs": 552.0,
+      "peakDb": -1.0,
+      "tags": [
+        "wood",
+        "ceramic",
+        "tap",
+        "organic"
+      ]
+    },
+    {
+      "id": "01-022",
+      "slug": "stone-tap",
+      "name": "Stone Tap",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-022-stone-tap.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-022-stone-tap.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "wood",
+        "ceramic",
+        "tap",
+        "organic"
+      ]
+    },
+    {
+      "id": "01-023",
+      "slug": "clay-tap",
+      "name": "Clay Tap",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-023-clay-tap.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-023-clay-tap.ogg",
+      "durationMs": 222.0,
+      "peakDb": -1.0,
+      "tags": [
+        "wood",
+        "ceramic",
+        "tap",
+        "organic"
+      ]
+    },
+    {
+      "id": "01-024",
+      "slug": "scroll-tick-light",
+      "name": "Scroll Tick Light",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-024-scroll-tick-light.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-024-scroll-tick-light.ogg",
+      "durationMs": 57.0,
+      "peakDb": -1.0,
+      "tags": [
+        "tick",
+        "scroll",
+        "dial",
+        "encoder"
+      ]
+    },
+    {
+      "id": "01-025",
+      "slug": "scroll-tick-heavy",
+      "name": "Scroll Tick Heavy",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-025-scroll-tick-heavy.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-025-scroll-tick-heavy.ogg",
+      "durationMs": 72.0,
+      "peakDb": -1.0,
+      "tags": [
+        "tick",
+        "scroll",
+        "dial",
+        "encoder"
+      ]
+    },
+    {
+      "id": "01-026",
+      "slug": "wheel-notch",
+      "name": "Wheel Notch",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-026-wheel-notch.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-026-wheel-notch.ogg",
+      "durationMs": 82.0,
+      "peakDb": -1.0,
+      "tags": [
+        "tick",
+        "scroll",
+        "dial",
+        "encoder"
+      ]
+    },
+    {
+      "id": "01-027",
+      "slug": "dial-tick",
+      "name": "Dial Tick",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-027-dial-tick.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-027-dial-tick.ogg",
+      "durationMs": 77.0,
+      "peakDb": -1.0,
+      "tags": [
+        "tick",
+        "scroll",
+        "dial",
+        "encoder"
+      ]
+    },
+    {
+      "id": "01-028",
+      "slug": "encoder-tick",
+      "name": "Encoder Tick",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-028-encoder-tick.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-028-encoder-tick.ogg",
+      "durationMs": 47.0,
+      "peakDb": -1.0,
+      "tags": [
+        "tick",
+        "scroll",
+        "dial",
+        "encoder"
+      ]
+    },
+    {
+      "id": "01-029",
+      "slug": "ratchet-tick",
+      "name": "Ratchet Tick",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-029-ratchet-tick.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-029-ratchet-tick.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ratchet",
+        "mechanism",
+        "tick"
+      ]
+    },
+    {
+      "id": "01-030",
+      "slug": "platter-tick",
+      "name": "Platter Tick",
+      "category": "Tactile Clicks & Taps",
+      "folder": "01-Tactile-Clicks",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/01-Tactile-Clicks/01-030-platter-tick.wav",
+      "oggPath": "02-Web-OGG/01-Tactile-Clicks/01-030-platter-tick.ogg",
+      "durationMs": 342.0,
+      "peakDb": -1.0,
+      "tags": [
+        "platter",
+        "turntable",
+        "tick"
+      ]
+    },
+    {
+      "id": "02-001",
+      "slug": "toggle-on-a",
+      "name": "Toggle On A",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-001-toggle-on-a.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-001-toggle-on-a.ogg",
+      "durationMs": 200.0,
+      "peakDb": -1.0,
+      "tags": [
+        "toggle",
+        "switch",
+        "on",
+        "off",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-002",
+      "slug": "toggle-on-b",
+      "name": "Toggle On B",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-002-toggle-on-b.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-002-toggle-on-b.ogg",
+      "durationMs": 190.0,
+      "peakDb": -1.0,
+      "tags": [
+        "toggle",
+        "switch",
+        "on",
+        "off",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-003",
+      "slug": "toggle-on-c",
+      "name": "Toggle On C",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-003-toggle-on-c.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-003-toggle-on-c.ogg",
+      "durationMs": 174.0,
+      "peakDb": -1.0,
+      "tags": [
+        "toggle",
+        "switch",
+        "on",
+        "off",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-004",
+      "slug": "toggle-off-a",
+      "name": "Toggle Off A",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-004-toggle-off-a.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-004-toggle-off-a.ogg",
+      "durationMs": 200.0,
+      "peakDb": -1.0,
+      "tags": [
+        "toggle",
+        "switch",
+        "on",
+        "off",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-005",
+      "slug": "toggle-off-b",
+      "name": "Toggle Off B",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-005-toggle-off-b.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-005-toggle-off-b.ogg",
+      "durationMs": 192.0,
+      "peakDb": -1.0,
+      "tags": [
+        "toggle",
+        "switch",
+        "on",
+        "off",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-006",
+      "slug": "toggle-off-c",
+      "name": "Toggle Off C",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-006-toggle-off-c.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-006-toggle-off-c.ogg",
+      "durationMs": 177.0,
+      "peakDb": -1.0,
+      "tags": [
+        "toggle",
+        "switch",
+        "on",
+        "off",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-007",
+      "slug": "toggle-on-soft",
+      "name": "Toggle On Soft",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-007-toggle-on-soft.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-007-toggle-on-soft.ogg",
+      "durationMs": 227.0,
+      "peakDb": -1.0,
+      "tags": [
+        "toggle",
+        "switch",
+        "on",
+        "off",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-008",
+      "slug": "toggle-off-soft",
+      "name": "Toggle Off Soft",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-008-toggle-off-soft.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-008-toggle-off-soft.ogg",
+      "durationMs": 227.0,
+      "peakDb": -1.0,
+      "tags": [
+        "toggle",
+        "switch",
+        "on",
+        "off",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-009",
+      "slug": "magnet-snap-light",
+      "name": "Magnet Snap Light",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-009-magnet-snap-light.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-009-magnet-snap-light.ogg",
+      "durationMs": 162.0,
+      "peakDb": -1.0,
+      "tags": [
+        "magnet",
+        "snap",
+        "attach",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-010",
+      "slug": "magnet-snap-strong",
+      "name": "Magnet Snap Strong",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-010-magnet-snap-strong.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-010-magnet-snap-strong.ogg",
+      "durationMs": 222.0,
+      "peakDb": -1.0,
+      "tags": [
+        "magnet",
+        "snap",
+        "attach",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-011",
+      "slug": "magnet-grid-snap",
+      "name": "Magnet Grid Snap",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-011-magnet-grid-snap.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-011-magnet-grid-snap.ogg",
+      "durationMs": 142.0,
+      "peakDb": -1.0,
+      "tags": [
+        "magnet",
+        "snap",
+        "attach",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-012",
+      "slug": "magnet-detach",
+      "name": "Magnet Detach",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-012-magnet-detach.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-012-magnet-detach.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "magnet",
+        "snap",
+        "attach",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-013",
+      "slug": "magnet-settle",
+      "name": "Magnet Settle",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-013-magnet-settle.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-013-magnet-settle.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "magnet",
+        "snap",
+        "attach",
+        "hardware"
+      ]
+    },
+    {
+      "id": "02-014",
+      "slug": "slider-step-1",
+      "name": "Slider Step 1",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-014-slider-step-1.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-014-slider-step-1.ogg",
+      "durationMs": 147.0,
+      "peakDb": -1.0,
+      "tags": [
+        "slider",
+        "detent",
+        "drag",
+        "control"
+      ]
+    },
+    {
+      "id": "02-015",
+      "slug": "slider-step-2",
+      "name": "Slider Step 2",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-015-slider-step-2.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-015-slider-step-2.ogg",
+      "durationMs": 152.0,
+      "peakDb": -1.0,
+      "tags": [
+        "slider",
+        "detent",
+        "drag",
+        "control"
+      ]
+    },
+    {
+      "id": "02-016",
+      "slug": "slider-step-3",
+      "name": "Slider Step 3",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-016-slider-step-3.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-016-slider-step-3.ogg",
+      "durationMs": 142.0,
+      "peakDb": -1.0,
+      "tags": [
+        "slider",
+        "detent",
+        "drag",
+        "control"
+      ]
+    },
+    {
+      "id": "02-017",
+      "slug": "slider-fine-step",
+      "name": "Slider Fine Step",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-017-slider-fine-step.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-017-slider-fine-step.ogg",
+      "durationMs": 117.0,
+      "peakDb": -1.0,
+      "tags": [
+        "slider",
+        "detent",
+        "drag",
+        "control"
+      ]
+    },
+    {
+      "id": "02-018",
+      "slug": "slider-end-stop",
+      "name": "Slider End Stop",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-018-slider-end-stop.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-018-slider-end-stop.ogg",
+      "durationMs": 212.0,
+      "peakDb": -1.0,
+      "tags": [
+        "slider",
+        "detent",
+        "drag",
+        "control"
+      ]
+    },
+    {
+      "id": "02-019",
+      "slug": "checkbox-check",
+      "name": "Checkbox Check",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-019-checkbox-check.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-019-checkbox-check.ogg",
+      "durationMs": 77.0,
+      "peakDb": -1.0,
+      "tags": [
+        "checkbox",
+        "radio",
+        "select",
+        "ui",
+        "tick"
+      ]
+    },
+    {
+      "id": "02-020",
+      "slug": "checkbox-uncheck",
+      "name": "Checkbox Uncheck",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-020-checkbox-uncheck.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-020-checkbox-uncheck.ogg",
+      "durationMs": 72.0,
+      "peakDb": -1.0,
+      "tags": [
+        "checkbox",
+        "radio",
+        "select",
+        "ui",
+        "tick"
+      ]
+    },
+    {
+      "id": "02-021",
+      "slug": "checkbox-radio",
+      "name": "Radio Select",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-021-checkbox-radio.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-021-checkbox-radio.ogg",
+      "durationMs": 87.0,
+      "peakDb": -1.0,
+      "tags": [
+        "checkbox",
+        "radio",
+        "select",
+        "ui",
+        "tick"
+      ]
+    },
+    {
+      "id": "02-022",
+      "slug": "checkbox-switch-mini",
+      "name": "Mini Switch",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-022-checkbox-switch-mini.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-022-checkbox-switch-mini.ogg",
+      "durationMs": 62.0,
+      "peakDb": -1.0,
+      "tags": [
+        "checkbox",
+        "radio",
+        "select",
+        "ui",
+        "tick"
+      ]
+    },
+    {
+      "id": "02-023",
+      "slug": "drawer-open",
+      "name": "Drawer Open",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-023-drawer-open.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-023-drawer-open.ogg",
+      "durationMs": 422.0,
+      "peakDb": -1.0,
+      "tags": [
+        "drawer",
+        "panel",
+        "open",
+        "close",
+        "air"
+      ]
+    },
+    {
+      "id": "02-024",
+      "slug": "drawer-close",
+      "name": "Drawer Close",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-024-drawer-close.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-024-drawer-close.ogg",
+      "durationMs": 362.0,
+      "peakDb": -1.0,
+      "tags": [
+        "drawer",
+        "panel",
+        "open",
+        "close",
+        "air"
+      ]
+    },
+    {
+      "id": "02-025",
+      "slug": "accordion-open",
+      "name": "Accordion Open",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-025-accordion-open.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-025-accordion-open.ogg",
+      "durationMs": 342.0,
+      "peakDb": -1.0,
+      "tags": [
+        "drawer",
+        "panel",
+        "open",
+        "close",
+        "air"
+      ]
+    },
+    {
+      "id": "02-026",
+      "slug": "accordion-close",
+      "name": "Accordion Close",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-026-accordion-close.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-026-accordion-close.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "drawer",
+        "panel",
+        "open",
+        "close",
+        "air"
+      ]
+    },
+    {
+      "id": "02-027",
+      "slug": "sheet-up",
+      "name": "Sheet Up",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-027-sheet-up.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-027-sheet-up.ogg",
+      "durationMs": 462.0,
+      "peakDb": -1.0,
+      "tags": [
+        "drawer",
+        "panel",
+        "open",
+        "close",
+        "air"
+      ]
+    },
+    {
+      "id": "02-028",
+      "slug": "sheet-down",
+      "name": "Sheet Down",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-028-sheet-down.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-028-sheet-down.ogg",
+      "durationMs": 402.0,
+      "peakDb": -1.0,
+      "tags": [
+        "drawer",
+        "panel",
+        "open",
+        "close",
+        "air"
+      ]
+    },
+    {
+      "id": "02-029",
+      "slug": "panel-slide",
+      "name": "Panel Slide",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-029-panel-slide.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-029-panel-slide.ogg",
+      "durationMs": 282.0,
+      "peakDb": -1.0,
+      "tags": [
+        "drawer",
+        "panel",
+        "open",
+        "close",
+        "air"
+      ]
+    },
+    {
+      "id": "02-030",
+      "slug": "panel-return",
+      "name": "Panel Return",
+      "category": "Switches, Toggles & Panels",
+      "folder": "02-Switches-Toggles",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/02-Switches-Toggles/02-030-panel-return.wav",
+      "oggPath": "02-Web-OGG/02-Switches-Toggles/02-030-panel-return.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "drawer",
+        "panel",
+        "open",
+        "close",
+        "air"
+      ]
+    },
+    {
+      "id": "03-001",
+      "slug": "chime-do",
+      "name": "Chime Do",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-001-chime-do.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-001-chime-do.ogg",
+      "durationMs": 1002.0,
+      "peakDb": -1.0,
+      "tags": [
+        "notification",
+        "chime",
+        "bell",
+        "alert"
+      ]
+    },
+    {
+      "id": "03-002",
+      "slug": "chime-mi",
+      "name": "Chime Mi",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-002-chime-mi.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-002-chime-mi.ogg",
+      "durationMs": 1002.0,
+      "peakDb": -1.0,
+      "tags": [
+        "notification",
+        "chime",
+        "bell",
+        "alert"
+      ]
+    },
+    {
+      "id": "03-003",
+      "slug": "chime-sol",
+      "name": "Chime Sol",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-003-chime-sol.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-003-chime-sol.ogg",
+      "durationMs": 1102.0,
+      "peakDb": -1.0,
+      "tags": [
+        "notification",
+        "chime",
+        "bell",
+        "alert"
+      ]
+    },
+    {
+      "id": "03-004",
+      "slug": "chime-la",
+      "name": "Chime La",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-004-chime-la.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-004-chime-la.ogg",
+      "durationMs": 1152.0,
+      "peakDb": -1.0,
+      "tags": [
+        "notification",
+        "chime",
+        "bell",
+        "alert"
+      ]
+    },
+    {
+      "id": "03-005",
+      "slug": "chime-do-high",
+      "name": "Chime Do High",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-005-chime-do-high.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-005-chime-do-high.ogg",
+      "durationMs": 952.0,
+      "peakDb": -1.0,
+      "tags": [
+        "notification",
+        "chime",
+        "bell",
+        "alert"
+      ]
+    },
+    {
+      "id": "03-006",
+      "slug": "chime-soft-bell",
+      "name": "Chime Soft Bell",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-006-chime-soft-bell.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-006-chime-soft-bell.ogg",
+      "durationMs": 1252.0,
+      "peakDb": -1.0,
+      "tags": [
+        "notification",
+        "chime",
+        "bell",
+        "alert"
+      ]
+    },
+    {
+      "id": "03-007",
+      "slug": "chime-fm-bell",
+      "name": "Chime FM Bell",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-007-chime-fm-bell.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-007-chime-fm-bell.ogg",
+      "durationMs": 1052.0,
+      "peakDb": -1.0,
+      "tags": [
+        "notification",
+        "chime",
+        "bell",
+        "alert"
+      ]
+    },
+    {
+      "id": "03-008",
+      "slug": "chime-two-note",
+      "name": "Chime Two Note",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-008-chime-two-note.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-008-chime-two-note.ogg",
+      "durationMs": 1302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "notification",
+        "chime",
+        "dyad"
+      ]
+    },
+    {
+      "id": "03-009",
+      "slug": "glass-ping-low",
+      "name": "Glass Ping Low",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-009-glass-ping-low.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-009-glass-ping-low.ogg",
+      "durationMs": 422.0,
+      "peakDb": -1.0,
+      "tags": [
+        "glass",
+        "ping",
+        "notification",
+        "drop"
+      ]
+    },
+    {
+      "id": "03-010",
+      "slug": "glass-ping-mid",
+      "name": "Glass Ping Mid",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-010-glass-ping-mid.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-010-glass-ping-mid.ogg",
+      "durationMs": 382.0,
+      "peakDb": -1.0,
+      "tags": [
+        "glass",
+        "ping",
+        "notification",
+        "drop"
+      ]
+    },
+    {
+      "id": "03-011",
+      "slug": "glass-ping-high",
+      "name": "Glass Ping High",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-011-glass-ping-high.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-011-glass-ping-high.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "glass",
+        "ping",
+        "notification",
+        "drop"
+      ]
+    },
+    {
+      "id": "03-012",
+      "slug": "glass-ping-warm",
+      "name": "Glass Ping Warm",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-012-glass-ping-warm.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-012-glass-ping-warm.ogg",
+      "durationMs": 462.0,
+      "peakDb": -1.0,
+      "tags": [
+        "glass",
+        "ping",
+        "notification",
+        "drop"
+      ]
+    },
+    {
+      "id": "03-013",
+      "slug": "glass-drop",
+      "name": "Glass Drop",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-013-glass-drop.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-013-glass-drop.ogg",
+      "durationMs": 342.0,
+      "peakDb": -1.0,
+      "tags": [
+        "glass",
+        "ping",
+        "notification",
+        "drop"
+      ]
+    },
+    {
+      "id": "03-014",
+      "slug": "marimba-note",
+      "name": "Marimba Note",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-014-marimba-note.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-014-marimba-note.ogg",
+      "durationMs": 602.0,
+      "peakDb": -1.0,
+      "tags": [
+        "marimba",
+        "kalimba",
+        "notification",
+        "organic"
+      ]
+    },
+    {
+      "id": "03-015",
+      "slug": "marimba-double",
+      "name": "Marimba Double",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-015-marimba-double.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-015-marimba-double.ogg",
+      "durationMs": 852.0,
+      "peakDb": -1.0,
+      "tags": [
+        "marimba",
+        "kalimba",
+        "notification",
+        "organic"
+      ]
+    },
+    {
+      "id": "03-016",
+      "slug": "kalimba-note",
+      "name": "Kalimba Note",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-016-kalimba-note.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-016-kalimba-note.ogg",
+      "durationMs": 702.0,
+      "peakDb": -1.0,
+      "tags": [
+        "marimba",
+        "kalimba",
+        "notification",
+        "organic"
+      ]
+    },
+    {
+      "id": "03-017",
+      "slug": "kalimba-pair",
+      "name": "Kalimba Pair",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-017-kalimba-pair.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-017-kalimba-pair.ogg",
+      "durationMs": 902.0,
+      "peakDb": -1.0,
+      "tags": [
+        "marimba",
+        "kalimba",
+        "notification",
+        "organic"
+      ]
+    },
+    {
+      "id": "03-018",
+      "slug": "kalimba-low",
+      "name": "Kalimba Low",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-018-kalimba-low.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-018-kalimba-low.ogg",
+      "durationMs": 952.0,
+      "peakDb": -1.0,
+      "tags": [
+        "marimba",
+        "kalimba",
+        "notification",
+        "organic"
+      ]
+    },
+    {
+      "id": "03-019",
+      "slug": "marimba-roll",
+      "name": "Marimba Roll",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-019-marimba-roll.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-019-marimba-roll.ogg",
+      "durationMs": 952.0,
+      "peakDb": -1.0,
+      "tags": [
+        "marimba",
+        "arp",
+        "notification"
+      ]
+    },
+    {
+      "id": "03-020",
+      "slug": "message-pop",
+      "name": "Message Pop",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-020-message-pop.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-020-message-pop.ogg",
+      "durationMs": 162.0,
+      "peakDb": -1.0,
+      "tags": [
+        "message",
+        "bubble",
+        "pop",
+        "chat"
+      ]
+    },
+    {
+      "id": "03-021",
+      "slug": "message-pop-soft",
+      "name": "Message Pop Soft",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-021-message-pop-soft.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-021-message-pop-soft.ogg",
+      "durationMs": 202.0,
+      "peakDb": -1.0,
+      "tags": [
+        "message",
+        "bubble",
+        "pop",
+        "chat"
+      ]
+    },
+    {
+      "id": "03-022",
+      "slug": "message-pop-double",
+      "name": "Message Pop Double",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-022-message-pop-double.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-022-message-pop-double.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "message",
+        "bubble",
+        "pop",
+        "chat"
+      ]
+    },
+    {
+      "id": "03-023",
+      "slug": "message-bloop",
+      "name": "Message Bloop",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-023-message-bloop.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-023-message-bloop.ogg",
+      "durationMs": 182.0,
+      "peakDb": -1.0,
+      "tags": [
+        "message",
+        "bubble",
+        "pop",
+        "chat"
+      ]
+    },
+    {
+      "id": "03-024",
+      "slug": "message-plip",
+      "name": "Message Plip",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-024-message-plip.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-024-message-plip.ogg",
+      "durationMs": 132.0,
+      "peakDb": -1.0,
+      "tags": [
+        "message",
+        "bubble",
+        "pop",
+        "chat"
+      ]
+    },
+    {
+      "id": "03-025",
+      "slug": "alert-priority-low",
+      "name": "Alert Priority Low",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-025-alert-priority-low.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-025-alert-priority-low.ogg",
+      "durationMs": 552.0,
+      "peakDb": -1.0,
+      "tags": [
+        "alert",
+        "notification",
+        "priority",
+        "system"
+      ]
+    },
+    {
+      "id": "03-026",
+      "slug": "alert-priority-high",
+      "name": "Alert Priority High",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-026-alert-priority-high.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-026-alert-priority-high.ogg",
+      "durationMs": 502.0,
+      "peakDb": -1.0,
+      "tags": [
+        "alert",
+        "notification",
+        "priority",
+        "system"
+      ]
+    },
+    {
+      "id": "03-027",
+      "slug": "alert-urgent",
+      "name": "Alert Urgent",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-027-alert-urgent.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-027-alert-urgent.ogg",
+      "durationMs": 622.0,
+      "peakDb": -1.0,
+      "tags": [
+        "alert",
+        "notification",
+        "priority",
+        "system"
+      ]
+    },
+    {
+      "id": "03-028",
+      "slug": "alert-reminder",
+      "name": "Alert Reminder",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-028-alert-reminder.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-028-alert-reminder.ogg",
+      "durationMs": 582.0,
+      "peakDb": -1.0,
+      "tags": [
+        "alert",
+        "notification",
+        "priority",
+        "system"
+      ]
+    },
+    {
+      "id": "03-029",
+      "slug": "alert-attention",
+      "name": "Alert Attention",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-029-alert-attention.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-029-alert-attention.ogg",
+      "durationMs": 482.0,
+      "peakDb": -1.0,
+      "tags": [
+        "alert",
+        "notification",
+        "priority",
+        "system"
+      ]
+    },
+    {
+      "id": "03-030",
+      "slug": "alert-confirm-ping",
+      "name": "Alert Confirm Ping",
+      "category": "Notifications & Alerts",
+      "folder": "03-Notifications",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/03-Notifications/03-030-alert-confirm-ping.wav",
+      "oggPath": "02-Web-OGG/03-Notifications/03-030-alert-confirm-ping.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "alert",
+        "notification",
+        "priority",
+        "system"
+      ]
+    },
+    {
+      "id": "04-001",
+      "slug": "checkout-confirm",
+      "name": "Checkout Confirm",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-001-checkout-confirm.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-001-checkout-confirm.ogg",
+      "durationMs": 1052.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "confirm",
+        "payment",
+        "chord"
+      ]
+    },
+    {
+      "id": "04-002",
+      "slug": "payment-success",
+      "name": "Payment Success",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-002-payment-success.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-002-payment-success.ogg",
+      "durationMs": 1302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "confirm",
+        "payment",
+        "chord"
+      ]
+    },
+    {
+      "id": "04-003",
+      "slug": "payment-verified",
+      "name": "Payment Verified",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-003-payment-verified.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-003-payment-verified.ogg",
+      "durationMs": 1252.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "confirm",
+        "payment",
+        "chord"
+      ]
+    },
+    {
+      "id": "04-004",
+      "slug": "receipt-confirm",
+      "name": "Receipt Confirm",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-004-receipt-confirm.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-004-receipt-confirm.ogg",
+      "durationMs": 852.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "confirm",
+        "payment",
+        "chord"
+      ]
+    },
+    {
+      "id": "04-005",
+      "slug": "card-approved",
+      "name": "Card Approved",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-005-card-approved.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-005-card-approved.ogg",
+      "durationMs": 1102.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "confirm",
+        "payment",
+        "chord"
+      ]
+    },
+    {
+      "id": "04-006",
+      "slug": "cash-register-done",
+      "name": "Cash Register Done",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-006-cash-register-done.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-006-cash-register-done.ogg",
+      "durationMs": 952.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "confirm",
+        "payment",
+        "chord"
+      ]
+    },
+    {
+      "id": "04-007",
+      "slug": "upload-complete",
+      "name": "Upload Complete",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-007-upload-complete.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-007-upload-complete.ogg",
+      "durationMs": 682.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "riser",
+        "upload",
+        "sync",
+        "transfer"
+      ]
+    },
+    {
+      "id": "04-008",
+      "slug": "upload-finish-soft",
+      "name": "Upload Finish Soft",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-008-upload-finish-soft.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-008-upload-finish-soft.ogg",
+      "durationMs": 802.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "riser",
+        "upload",
+        "sync",
+        "transfer"
+      ]
+    },
+    {
+      "id": "04-009",
+      "slug": "transfer-done",
+      "name": "Transfer Done",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-009-transfer-done.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-009-transfer-done.ogg",
+      "durationMs": 552.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "riser",
+        "upload",
+        "sync",
+        "transfer"
+      ]
+    },
+    {
+      "id": "04-010",
+      "slug": "cloud-sync-done",
+      "name": "Cloud Sync Done",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-010-cloud-sync-done.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-010-cloud-sync-done.ogg",
+      "durationMs": 902.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "riser",
+        "upload",
+        "sync",
+        "transfer"
+      ]
+    },
+    {
+      "id": "04-011",
+      "slug": "download-complete",
+      "name": "Download Complete",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-011-download-complete.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-011-download-complete.ogg",
+      "durationMs": 622.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "riser",
+        "upload",
+        "sync",
+        "transfer"
+      ]
+    },
+    {
+      "id": "04-012",
+      "slug": "task-complete-arp",
+      "name": "Task Complete Arp",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-012-task-complete-arp.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-012-task-complete-arp.ogg",
+      "durationMs": 1102.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "arpeggio",
+        "complete",
+        "task"
+      ]
+    },
+    {
+      "id": "04-013",
+      "slug": "task-done-triad",
+      "name": "Task Done Triad",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-013-task-done-triad.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-013-task-done-triad.ogg",
+      "durationMs": 802.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "arpeggio",
+        "complete",
+        "task"
+      ]
+    },
+    {
+      "id": "04-014",
+      "slug": "checklist-done",
+      "name": "Checklist Done",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-014-checklist-done.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-014-checklist-done.ogg",
+      "durationMs": 702.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "arpeggio",
+        "complete",
+        "task"
+      ]
+    },
+    {
+      "id": "04-015",
+      "slug": "arp-up-four",
+      "name": "Arp Up Four",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-015-arp-up-four.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-015-arp-up-four.ogg",
+      "durationMs": 952.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "arpeggio",
+        "complete",
+        "task"
+      ]
+    },
+    {
+      "id": "04-016",
+      "slug": "arp-up-five",
+      "name": "Arp Up Five",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-016-arp-up-five.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-016-arp-up-five.ogg",
+      "durationMs": 1152.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "arpeggio",
+        "complete",
+        "task"
+      ]
+    },
+    {
+      "id": "04-017",
+      "slug": "arp-sparkle",
+      "name": "Arp Sparkle",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-017-arp-sparkle.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-017-arp-sparkle.ogg",
+      "durationMs": 902.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "arpeggio",
+        "complete",
+        "task"
+      ]
+    },
+    {
+      "id": "04-018",
+      "slug": "level-up-small",
+      "name": "Level Up Small",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-018-level-up-small.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-018-level-up-small.ogg",
+      "durationMs": 552.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "power-up",
+        "level",
+        "milestone"
+      ]
+    },
+    {
+      "id": "04-019",
+      "slug": "level-up-mid",
+      "name": "Level Up Mid",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-019-level-up-mid.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-019-level-up-mid.ogg",
+      "durationMs": 702.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "power-up",
+        "level",
+        "milestone"
+      ]
+    },
+    {
+      "id": "04-020",
+      "slug": "level-up-big",
+      "name": "Level Up Big",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-020-level-up-big.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-020-level-up-big.ogg",
+      "durationMs": 1002.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "power-up",
+        "level",
+        "milestone"
+      ]
+    },
+    {
+      "id": "04-021",
+      "slug": "rank-up",
+      "name": "Rank Up",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-021-rank-up.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-021-rank-up.ogg",
+      "durationMs": 902.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "power-up",
+        "level",
+        "milestone"
+      ]
+    },
+    {
+      "id": "04-022",
+      "slug": "trophy-unlock",
+      "name": "Trophy Unlock",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-022-trophy-unlock.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-022-trophy-unlock.ogg",
+      "durationMs": 1452.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "trophy",
+        "reward",
+        "chord"
+      ]
+    },
+    {
+      "id": "04-023",
+      "slug": "achievement-ping",
+      "name": "Achievement Ping",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-023-achievement-ping.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-023-achievement-ping.ogg",
+      "durationMs": 1202.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "ping",
+        "achievement"
+      ]
+    },
+    {
+      "id": "04-024",
+      "slug": "sync-verified",
+      "name": "Sync Verified",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-024-sync-verified.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-024-sync-verified.ogg",
+      "durationMs": 362.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "verified",
+        "sync",
+        "system"
+      ]
+    },
+    {
+      "id": "04-025",
+      "slug": "cloud-check",
+      "name": "Cloud Check",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-025-cloud-check.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-025-cloud-check.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "verified",
+        "sync",
+        "system"
+      ]
+    },
+    {
+      "id": "04-026",
+      "slug": "verified-tone",
+      "name": "Verified Tone",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-026-verified-tone.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-026-verified-tone.ogg",
+      "durationMs": 422.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "verified",
+        "sync",
+        "system"
+      ]
+    },
+    {
+      "id": "04-027",
+      "slug": "secure-confirm",
+      "name": "Secure Confirm",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-027-secure-confirm.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-027-secure-confirm.ogg",
+      "durationMs": 482.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "verified",
+        "sync",
+        "system"
+      ]
+    },
+    {
+      "id": "04-028",
+      "slug": "linked-devices",
+      "name": "Linked Devices",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-028-linked-devices.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-028-linked-devices.ogg",
+      "durationMs": 502.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "verified",
+        "sync",
+        "system"
+      ]
+    },
+    {
+      "id": "04-029",
+      "slug": "badge-granted",
+      "name": "Badge Granted",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-029-badge-granted.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-029-badge-granted.ogg",
+      "durationMs": 442.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "verified",
+        "sync",
+        "system"
+      ]
+    },
+    {
+      "id": "04-030",
+      "slug": "streak-complete",
+      "name": "Streak Complete",
+      "category": "Success & Completion",
+      "folder": "04-Success",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/04-Success/04-030-streak-complete.wav",
+      "oggPath": "02-Web-OGG/04-Success/04-030-streak-complete.ogg",
+      "durationMs": 542.0,
+      "peakDb": -1.0,
+      "tags": [
+        "success",
+        "verified",
+        "sync",
+        "system"
+      ]
+    },
+    {
+      "id": "05-001",
+      "slug": "soft-reject",
+      "name": "Soft Reject",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-001-soft-reject.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-001-soft-reject.ogg",
+      "durationMs": 222.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "reject",
+        "thud",
+        "invalid"
+      ]
+    },
+    {
+      "id": "05-002",
+      "slug": "muted-reject",
+      "name": "Muted Reject",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-002-muted-reject.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-002-muted-reject.ogg",
+      "durationMs": 242.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "reject",
+        "thud",
+        "invalid"
+      ]
+    },
+    {
+      "id": "05-003",
+      "slug": "low-reject",
+      "name": "Low Reject",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-003-low-reject.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-003-low-reject.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "reject",
+        "thud",
+        "invalid"
+      ]
+    },
+    {
+      "id": "05-004",
+      "slug": "body-reject",
+      "name": "Body Reject",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-004-body-reject.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-004-body-reject.ogg",
+      "durationMs": 202.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "reject",
+        "thud",
+        "invalid"
+      ]
+    },
+    {
+      "id": "05-005",
+      "slug": "punch-reject",
+      "name": "Punch Reject",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-005-punch-reject.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-005-punch-reject.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "reject",
+        "thud",
+        "invalid"
+      ]
+    },
+    {
+      "id": "05-006",
+      "slug": "damped-block",
+      "name": "Damped Block",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-006-damped-block.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-006-damped-block.ogg",
+      "durationMs": 282.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "reject",
+        "thud",
+        "invalid"
+      ]
+    },
+    {
+      "id": "05-007",
+      "slug": "error-double-a",
+      "name": "Error Double A",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-007-error-double-a.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-007-error-double-a.ogg",
+      "durationMs": 522.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "invalid",
+        "double",
+        "pulse"
+      ]
+    },
+    {
+      "id": "05-008",
+      "slug": "error-double-b",
+      "name": "Error Double B",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-008-error-double-b.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-008-error-double-b.ogg",
+      "durationMs": 522.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "invalid",
+        "double",
+        "pulse"
+      ]
+    },
+    {
+      "id": "05-009",
+      "slug": "error-double-soft",
+      "name": "Error Double Soft",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-009-error-double-soft.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-009-error-double-soft.ogg",
+      "durationMs": 522.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "invalid",
+        "double",
+        "pulse"
+      ]
+    },
+    {
+      "id": "05-010",
+      "slug": "error-double-low",
+      "name": "Error Double Low",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-010-error-double-low.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-010-error-double-low.ogg",
+      "durationMs": 522.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "invalid",
+        "double",
+        "pulse"
+      ]
+    },
+    {
+      "id": "05-011",
+      "slug": "error-double-high",
+      "name": "Error Double High",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-011-error-double-high.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-011-error-double-high.ogg",
+      "durationMs": 522.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "invalid",
+        "double",
+        "pulse"
+      ]
+    },
+    {
+      "id": "05-012",
+      "slug": "error-triple",
+      "name": "Error Triple",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-012-error-triple.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-012-error-triple.ogg",
+      "durationMs": 522.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "invalid",
+        "double",
+        "pulse"
+      ]
+    },
+    {
+      "id": "05-013",
+      "slug": "warning-damped",
+      "name": "Warning Damped",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-013-warning-damped.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-013-warning-damped.ogg",
+      "durationMs": 402.0,
+      "peakDb": -1.0,
+      "tags": [
+        "warning",
+        "error",
+        "caution",
+        "buzz"
+      ]
+    },
+    {
+      "id": "05-014",
+      "slug": "warning-low",
+      "name": "Warning Low",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-014-warning-low.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-014-warning-low.ogg",
+      "durationMs": 462.0,
+      "peakDb": -1.0,
+      "tags": [
+        "warning",
+        "error",
+        "caution",
+        "buzz"
+      ]
+    },
+    {
+      "id": "05-015",
+      "slug": "warning-mid",
+      "name": "Warning Mid",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-015-warning-mid.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-015-warning-mid.ogg",
+      "durationMs": 382.0,
+      "peakDb": -1.0,
+      "tags": [
+        "warning",
+        "error",
+        "caution",
+        "buzz"
+      ]
+    },
+    {
+      "id": "05-016",
+      "slug": "caution-tone",
+      "name": "Caution Tone",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-016-caution-tone.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-016-caution-tone.ogg",
+      "durationMs": 442.0,
+      "peakDb": -1.0,
+      "tags": [
+        "warning",
+        "error",
+        "caution",
+        "buzz"
+      ]
+    },
+    {
+      "id": "05-017",
+      "slug": "alert-buzz-soft",
+      "name": "Alert Buzz Soft",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-017-alert-buzz-soft.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-017-alert-buzz-soft.ogg",
+      "durationMs": 362.0,
+      "peakDb": -1.0,
+      "tags": [
+        "warning",
+        "error",
+        "caution",
+        "buzz"
+      ]
+    },
+    {
+      "id": "05-018",
+      "slug": "warning-fm",
+      "name": "Warning FM",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-018-warning-fm.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-018-warning-fm.ogg",
+      "durationMs": 482.0,
+      "peakDb": -1.0,
+      "tags": [
+        "warning",
+        "error",
+        "caution",
+        "buzz"
+      ]
+    },
+    {
+      "id": "05-019",
+      "slug": "connection-lost",
+      "name": "Connection Lost",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-019-connection-lost.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-019-connection-lost.ogg",
+      "durationMs": 802.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "offline",
+        "network",
+        "lost"
+      ]
+    },
+    {
+      "id": "05-020",
+      "slug": "offline-signal",
+      "name": "Offline Signal",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-020-offline-signal.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-020-offline-signal.ogg",
+      "durationMs": 702.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "offline",
+        "network",
+        "lost"
+      ]
+    },
+    {
+      "id": "05-021",
+      "slug": "disconnected",
+      "name": "Disconnected",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-021-disconnected.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-021-disconnected.ogg",
+      "durationMs": 902.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "offline",
+        "network",
+        "lost"
+      ]
+    },
+    {
+      "id": "05-022",
+      "slug": "network-drop",
+      "name": "Network Drop",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-022-network-drop.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-022-network-drop.ogg",
+      "durationMs": 752.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "offline",
+        "network",
+        "lost"
+      ]
+    },
+    {
+      "id": "05-023",
+      "slug": "signal-lost",
+      "name": "Signal Lost",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-023-signal-lost.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-023-signal-lost.ogg",
+      "durationMs": 652.0,
+      "peakDb": -1.0,
+      "tags": [
+        "error",
+        "offline",
+        "network",
+        "lost"
+      ]
+    },
+    {
+      "id": "05-024",
+      "slug": "trash-delete",
+      "name": "Trash Delete",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-024-trash-delete.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-024-trash-delete.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "delete",
+        "trash",
+        "item",
+        "error"
+      ]
+    },
+    {
+      "id": "05-025",
+      "slug": "item-deleted",
+      "name": "Item Deleted",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-025-item-deleted.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-025-item-deleted.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "delete",
+        "item",
+        "removed",
+        "error"
+      ]
+    },
+    {
+      "id": "05-026",
+      "slug": "delete-confirm",
+      "name": "Delete Confirm",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-026-delete-confirm.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-026-delete-confirm.ogg",
+      "durationMs": 362.0,
+      "peakDb": -1.0,
+      "tags": [
+        "delete",
+        "confirm",
+        "error"
+      ]
+    },
+    {
+      "id": "05-027",
+      "slug": "restore-undo",
+      "name": "Restore Undo",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-027-restore-undo.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-027-restore-undo.ogg",
+      "durationMs": 422.0,
+      "peakDb": -1.0,
+      "tags": [
+        "undo",
+        "restore",
+        "riser",
+        "recover"
+      ]
+    },
+    {
+      "id": "05-028",
+      "slug": "undo-soft",
+      "name": "Undo Soft",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-028-undo-soft.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-028-undo-soft.ogg",
+      "durationMs": 202.0,
+      "peakDb": -1.0,
+      "tags": [
+        "undo",
+        "back",
+        "bubble",
+        "soft"
+      ]
+    },
+    {
+      "id": "05-029",
+      "slug": "redo-soft",
+      "name": "Redo Soft",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-029-redo-soft.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-029-redo-soft.ogg",
+      "durationMs": 182.0,
+      "peakDb": -1.0,
+      "tags": [
+        "redo",
+        "forward",
+        "bubble",
+        "soft"
+      ]
+    },
+    {
+      "id": "05-030",
+      "slug": "item-restored",
+      "name": "Item Restored",
+      "category": "Errors, Warnings & Undo",
+      "folder": "05-Errors",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/05-Errors/05-030-item-restored.wav",
+      "oggPath": "02-Web-OGG/05-Errors/05-030-item-restored.ogg",
+      "durationMs": 342.0,
+      "peakDb": -1.0,
+      "tags": [
+        "restore",
+        "item",
+        "recover",
+        "ping"
+      ]
+    },
+    {
+      "id": "06-001",
+      "slug": "swipe-left",
+      "name": "Swipe Left",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-001-swipe-left.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-001-swipe-left.ogg",
+      "durationMs": 282.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "swipe",
+        "navigation",
+        "motion"
+      ]
+    },
+    {
+      "id": "06-002",
+      "slug": "swipe-right",
+      "name": "Swipe Right",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-002-swipe-right.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-002-swipe-right.ogg",
+      "durationMs": 282.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "swipe",
+        "navigation",
+        "motion"
+      ]
+    },
+    {
+      "id": "06-003",
+      "slug": "swipe-up",
+      "name": "Swipe Up",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-003-swipe-up.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-003-swipe-up.ogg",
+      "durationMs": 322.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "swipe",
+        "navigation",
+        "motion"
+      ]
+    },
+    {
+      "id": "06-004",
+      "slug": "tab-switch",
+      "name": "Tab Switch",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-004-tab-switch.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-004-tab-switch.ogg",
+      "durationMs": 242.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "swipe",
+        "navigation",
+        "motion"
+      ]
+    },
+    {
+      "id": "06-005",
+      "slug": "carousel-next",
+      "name": "Carousel Next",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-005-carousel-next.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-005-carousel-next.ogg",
+      "durationMs": 362.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "swipe",
+        "navigation",
+        "motion"
+      ]
+    },
+    {
+      "id": "06-006",
+      "slug": "carousel-prev",
+      "name": "Carousel Prev",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-006-carousel-prev.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-006-carousel-prev.ogg",
+      "durationMs": 362.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "swipe",
+        "navigation",
+        "motion"
+      ]
+    },
+    {
+      "id": "06-007",
+      "slug": "drawer-swipe",
+      "name": "Drawer Swipe",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-007-drawer-swipe.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-007-drawer-swipe.ogg",
+      "durationMs": 422.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "swipe",
+        "navigation",
+        "motion"
+      ]
+    },
+    {
+      "id": "06-008",
+      "slug": "modal-open",
+      "name": "Modal Open",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-008-modal-open.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-008-modal-open.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "modal",
+        "dialog",
+        "ui"
+      ]
+    },
+    {
+      "id": "06-009",
+      "slug": "modal-close",
+      "name": "Modal Close",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-009-modal-close.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-009-modal-close.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "modal",
+        "dialog",
+        "ui"
+      ]
+    },
+    {
+      "id": "06-010",
+      "slug": "dialog-appear",
+      "name": "Dialog Appear",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-010-dialog-appear.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-010-dialog-appear.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "modal",
+        "dialog",
+        "ui"
+      ]
+    },
+    {
+      "id": "06-011",
+      "slug": "dialog-dismiss",
+      "name": "Dialog Dismiss",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-011-dialog-dismiss.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-011-dialog-dismiss.ogg",
+      "durationMs": 242.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "modal",
+        "dialog",
+        "ui"
+      ]
+    },
+    {
+      "id": "06-012",
+      "slug": "toast-in",
+      "name": "Toast In",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-012-toast-in.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-012-toast-in.ogg",
+      "durationMs": 202.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "modal",
+        "dialog",
+        "ui"
+      ]
+    },
+    {
+      "id": "06-013",
+      "slug": "toast-out",
+      "name": "Toast Out",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-013-toast-out.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-013-toast-out.ogg",
+      "durationMs": 182.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "modal",
+        "dialog",
+        "ui"
+      ]
+    },
+    {
+      "id": "06-014",
+      "slug": "page-turn-soft",
+      "name": "Page Turn Soft",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-014-page-turn-soft.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-014-page-turn-soft.ogg",
+      "durationMs": 382.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "page",
+        "paper",
+        "riffle"
+      ]
+    },
+    {
+      "id": "06-015",
+      "slug": "page-turn-quick",
+      "name": "Page Turn Quick",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-015-page-turn-quick.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-015-page-turn-quick.ogg",
+      "durationMs": 282.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "page",
+        "paper",
+        "riffle"
+      ]
+    },
+    {
+      "id": "06-016",
+      "slug": "card-riffle",
+      "name": "Card Riffle",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-016-card-riffle.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-016-card-riffle.ogg",
+      "durationMs": 442.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "page",
+        "paper",
+        "riffle"
+      ]
+    },
+    {
+      "id": "06-017",
+      "slug": "book-flip",
+      "name": "Book Flip",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-017-book-flip.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-017-book-flip.ogg",
+      "durationMs": 402.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "page",
+        "paper",
+        "riffle"
+      ]
+    },
+    {
+      "id": "06-018",
+      "slug": "deck-shuffle",
+      "name": "Deck Shuffle",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-018-deck-shuffle.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-018-deck-shuffle.ogg",
+      "durationMs": 522.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "page",
+        "paper",
+        "riffle"
+      ]
+    },
+    {
+      "id": "06-019",
+      "slug": "message-send",
+      "name": "Message Send",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-019-message-send.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-019-message-send.ogg",
+      "durationMs": 342.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "message",
+        "send",
+        "whoosh"
+      ]
+    },
+    {
+      "id": "06-020",
+      "slug": "message-arrive",
+      "name": "Message Arrive",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-020-message-arrive.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-020-message-arrive.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "message",
+        "send",
+        "whoosh"
+      ]
+    },
+    {
+      "id": "06-021",
+      "slug": "chat-send-whoosh",
+      "name": "Chat Send Whoosh",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-021-chat-send-whoosh.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-021-chat-send-whoosh.ogg",
+      "durationMs": 282.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "message",
+        "send",
+        "whoosh"
+      ]
+    },
+    {
+      "id": "06-022",
+      "slug": "email-whoosh",
+      "name": "Email Whoosh",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-022-email-whoosh.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-022-email-whoosh.ogg",
+      "durationMs": 382.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "message",
+        "send",
+        "whoosh"
+      ]
+    },
+    {
+      "id": "06-023",
+      "slug": "dm-send",
+      "name": "DM Send",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-023-dm-send.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-023-dm-send.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "message",
+        "send",
+        "whoosh"
+      ]
+    },
+    {
+      "id": "06-024",
+      "slug": "notification-slide",
+      "name": "Notification Slide",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-024-notification-slide.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-024-notification-slide.ogg",
+      "durationMs": 322.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "message",
+        "send",
+        "whoosh"
+      ]
+    },
+    {
+      "id": "06-025",
+      "slug": "pull-refresh-start",
+      "name": "Pull Refresh Start",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-025-pull-refresh-start.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-025-pull-refresh-start.ogg",
+      "durationMs": 162.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "scroll",
+        "pull",
+        "tick",
+        "ui"
+      ]
+    },
+    {
+      "id": "06-026",
+      "slug": "pull-release",
+      "name": "Pull Release",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-026-pull-release.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-026-pull-release.ogg",
+      "durationMs": 202.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "scroll",
+        "pull",
+        "tick",
+        "ui"
+      ]
+    },
+    {
+      "id": "06-027",
+      "slug": "refresh-tick",
+      "name": "Refresh Tick",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-027-refresh-tick.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-027-refresh-tick.ogg",
+      "durationMs": 102.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "scroll",
+        "pull",
+        "tick",
+        "ui"
+      ]
+    },
+    {
+      "id": "06-028",
+      "slug": "scroll-end-tick",
+      "name": "Scroll End Tick",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-028-scroll-end-tick.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-028-scroll-end-tick.ogg",
+      "durationMs": 92.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "scroll",
+        "pull",
+        "tick",
+        "ui"
+      ]
+    },
+    {
+      "id": "06-029",
+      "slug": "snap-tick",
+      "name": "Snap Tick",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-029-snap-tick.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-029-snap-tick.ogg",
+      "durationMs": 82.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "scroll",
+        "pull",
+        "tick",
+        "ui"
+      ]
+    },
+    {
+      "id": "06-030",
+      "slug": "pagination-tick",
+      "name": "Pagination Tick",
+      "category": "Transitions & Navigation",
+      "folder": "06-Transitions",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/06-Transitions/06-030-pagination-tick.wav",
+      "oggPath": "02-Web-OGG/06-Transitions/06-030-pagination-tick.ogg",
+      "durationMs": 102.0,
+      "peakDb": -1.0,
+      "tags": [
+        "transition",
+        "scroll",
+        "pull",
+        "tick",
+        "ui"
+      ]
+    },
+    {
+      "id": "07-001",
+      "slug": "spark-ai",
+      "name": "Spark AI",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-001-spark-ai.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-001-spark-ai.ogg",
+      "durationMs": 322.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "spark",
+        "magic",
+        "shimmer",
+        "tech"
+      ]
+    },
+    {
+      "id": "07-002",
+      "slug": "spark-cluster",
+      "name": "Spark Cluster",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-002-spark-cluster.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-002-spark-cluster.ogg",
+      "durationMs": 402.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "spark",
+        "magic",
+        "shimmer",
+        "tech"
+      ]
+    },
+    {
+      "id": "07-003",
+      "slug": "spark-fizz",
+      "name": "Spark Fizz",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-003-spark-fizz.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-003-spark-fizz.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "spark",
+        "magic",
+        "shimmer",
+        "tech"
+      ]
+    },
+    {
+      "id": "07-004",
+      "slug": "spark-burst",
+      "name": "Spark Burst",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-004-spark-burst.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-004-spark-burst.ogg",
+      "durationMs": 362.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "spark",
+        "magic",
+        "shimmer",
+        "tech"
+      ]
+    },
+    {
+      "id": "07-005",
+      "slug": "spark-tick",
+      "name": "Spark Tick",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-005-spark-tick.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-005-spark-tick.ogg",
+      "durationMs": 222.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "spark",
+        "magic",
+        "shimmer",
+        "tech"
+      ]
+    },
+    {
+      "id": "07-006",
+      "slug": "token-stream-a",
+      "name": "Token Stream A",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-006-token-stream-a.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-006-token-stream-a.ogg",
+      "durationMs": 502.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "token",
+        "generate",
+        "typing",
+        "data"
+      ]
+    },
+    {
+      "id": "07-007",
+      "slug": "token-stream-b",
+      "name": "Token Stream B",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-007-token-stream-b.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-007-token-stream-b.ogg",
+      "durationMs": 602.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "token",
+        "generate",
+        "typing",
+        "data"
+      ]
+    },
+    {
+      "id": "07-008",
+      "slug": "token-burst",
+      "name": "Token Burst",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-008-token-burst.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-008-token-burst.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "token",
+        "generate",
+        "typing",
+        "data"
+      ]
+    },
+    {
+      "id": "07-009",
+      "slug": "token-typing",
+      "name": "Token Typing",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-009-token-typing.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-009-token-typing.ogg",
+      "durationMs": 422.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "token",
+        "generate",
+        "typing",
+        "data"
+      ]
+    },
+    {
+      "id": "07-010",
+      "slug": "token-done",
+      "name": "Token Done",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-010-token-done.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-010-token-done.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "token",
+        "generate",
+        "typing",
+        "data"
+      ]
+    },
+    {
+      "id": "07-011",
+      "slug": "neural-ping",
+      "name": "Neural Ping",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-011-neural-ping.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-011-neural-ping.ogg",
+      "durationMs": 342.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "neural",
+        "ping",
+        "system"
+      ]
+    },
+    {
+      "id": "07-012",
+      "slug": "neural-blip",
+      "name": "Neural Blip",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-012-neural-blip.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-012-neural-blip.ogg",
+      "durationMs": 242.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "neural",
+        "ping",
+        "system"
+      ]
+    },
+    {
+      "id": "07-013",
+      "slug": "neural-sync",
+      "name": "Neural Sync",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-013-neural-sync.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-013-neural-sync.ogg",
+      "durationMs": 422.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "neural",
+        "ping",
+        "system"
+      ]
+    },
+    {
+      "id": "07-014",
+      "slug": "neural-note",
+      "name": "Neural Note",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-014-neural-note.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-014-neural-note.ogg",
+      "durationMs": 382.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "neural",
+        "ping",
+        "system"
+      ]
+    },
+    {
+      "id": "07-015",
+      "slug": "neural-pulse",
+      "name": "Neural Pulse",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-015-neural-pulse.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-015-neural-pulse.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "neural",
+        "ping",
+        "system"
+      ]
+    },
+    {
+      "id": "07-016",
+      "slug": "search-match",
+      "name": "Search Match",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-016-search-match.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-016-search-match.ogg",
+      "durationMs": 282.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "search",
+        "match",
+        "result",
+        "lock"
+      ]
+    },
+    {
+      "id": "07-017",
+      "slug": "search-lock",
+      "name": "Search Lock",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-017-search-lock.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-017-search-lock.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "search",
+        "match",
+        "result",
+        "lock"
+      ]
+    },
+    {
+      "id": "07-018",
+      "slug": "result-found",
+      "name": "Result Found",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-018-result-found.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-018-result-found.ogg",
+      "durationMs": 322.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "search",
+        "match",
+        "result",
+        "lock"
+      ]
+    },
+    {
+      "id": "07-019",
+      "slug": "query-hit",
+      "name": "Query Hit",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-019-query-hit.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-019-query-hit.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "search",
+        "match",
+        "result",
+        "lock"
+      ]
+    },
+    {
+      "id": "07-020",
+      "slug": "filter-applied",
+      "name": "Filter Applied",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-020-filter-applied.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-020-filter-applied.ogg",
+      "durationMs": 282.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "search",
+        "match",
+        "result",
+        "lock"
+      ]
+    },
+    {
+      "id": "07-021",
+      "slug": "terminal-run",
+      "name": "Terminal Run",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-021-terminal-run.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-021-terminal-run.ogg",
+      "durationMs": 352.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "terminal",
+        "code",
+        "build",
+        "exec"
+      ]
+    },
+    {
+      "id": "07-022",
+      "slug": "terminal-commit",
+      "name": "Terminal Commit",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-022-terminal-commit.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-022-terminal-commit.ogg",
+      "durationMs": 422.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "terminal",
+        "code",
+        "build",
+        "exec"
+      ]
+    },
+    {
+      "id": "07-023",
+      "slug": "command-exec",
+      "name": "Command Exec",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-023-command-exec.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-023-command-exec.ogg",
+      "durationMs": 302.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "terminal",
+        "code",
+        "build",
+        "exec"
+      ]
+    },
+    {
+      "id": "07-024",
+      "slug": "build-done",
+      "name": "Build Done",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-024-build-done.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-024-build-done.ogg",
+      "durationMs": 382.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "terminal",
+        "code",
+        "build",
+        "exec"
+      ]
+    },
+    {
+      "id": "07-025",
+      "slug": "script-start",
+      "name": "Script Start",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-025-script-start.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-025-script-start.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "terminal",
+        "code",
+        "build",
+        "exec"
+      ]
+    },
+    {
+      "id": "07-026",
+      "slug": "bio-scan",
+      "name": "Bio Scan",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-026-bio-scan.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-026-bio-scan.ogg",
+      "durationMs": 602.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "biometric",
+        "scan",
+        "security"
+      ]
+    },
+    {
+      "id": "07-027",
+      "slug": "fingerprint-scan",
+      "name": "Fingerprint Scan",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-027-fingerprint-scan.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-027-fingerprint-scan.ogg",
+      "durationMs": 542.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "biometric",
+        "scan",
+        "security"
+      ]
+    },
+    {
+      "id": "07-028",
+      "slug": "face-id-scan",
+      "name": "Face ID Scan",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-028-face-id-scan.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-028-face-id-scan.ogg",
+      "durationMs": 482.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "biometric",
+        "scan",
+        "security"
+      ]
+    },
+    {
+      "id": "07-029",
+      "slug": "iris-scan",
+      "name": "Iris Scan",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-029-iris-scan.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-029-iris-scan.ogg",
+      "durationMs": 662.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "biometric",
+        "scan",
+        "security"
+      ]
+    },
+    {
+      "id": "07-030",
+      "slug": "system-probe",
+      "name": "System Probe",
+      "category": "AI, Tech & Data",
+      "folder": "07-AI-Tech",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/07-AI-Tech/07-030-system-probe.wav",
+      "oggPath": "02-Web-OGG/07-AI-Tech/07-030-system-probe.ogg",
+      "durationMs": 722.0,
+      "peakDb": -1.0,
+      "tags": [
+        "ai",
+        "biometric",
+        "scan",
+        "security"
+      ]
+    },
+    {
+      "id": "08-001",
+      "slug": "coin-pickup",
+      "name": "Coin Pickup",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-001-coin-pickup.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-001-coin-pickup.ogg",
+      "durationMs": 402.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "coin",
+        "pickup",
+        "reward"
+      ]
+    },
+    {
+      "id": "08-002",
+      "slug": "coin-double",
+      "name": "Coin Double",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-002-coin-double.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-002-coin-double.ogg",
+      "durationMs": 462.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "coin",
+        "pickup",
+        "reward"
+      ]
+    },
+    {
+      "id": "08-003",
+      "slug": "coin-heavy",
+      "name": "Coin Heavy",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-003-coin-heavy.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-003-coin-heavy.ogg",
+      "durationMs": 522.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "coin",
+        "pickup",
+        "reward"
+      ]
+    },
+    {
+      "id": "08-004",
+      "slug": "coin-gold",
+      "name": "Coin Gold",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-004-coin-gold.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-004-coin-gold.ogg",
+      "durationMs": 442.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "coin",
+        "pickup",
+        "reward"
+      ]
+    },
+    {
+      "id": "08-005",
+      "slug": "coin-tiny",
+      "name": "Coin Tiny",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-005-coin-tiny.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-005-coin-tiny.ogg",
+      "durationMs": 262.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "coin",
+        "pickup",
+        "reward"
+      ]
+    },
+    {
+      "id": "08-006",
+      "slug": "coin-jackpot",
+      "name": "Coin Jackpot",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-006-coin-jackpot.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-006-coin-jackpot.ogg",
+      "durationMs": 602.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "coin",
+        "pickup",
+        "reward"
+      ]
+    },
+    {
+      "id": "08-007",
+      "slug": "hover-soft",
+      "name": "Hover Soft",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-007-hover-soft.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-007-hover-soft.ogg",
+      "durationMs": 47.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "hover",
+        "cursor",
+        "ui"
+      ]
+    },
+    {
+      "id": "08-008",
+      "slug": "hover-crisp",
+      "name": "Hover Crisp",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-008-hover-crisp.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-008-hover-crisp.ogg",
+      "durationMs": 42.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "hover",
+        "cursor",
+        "ui"
+      ]
+    },
+    {
+      "id": "08-009",
+      "slug": "hover-glide-up",
+      "name": "Hover Glide Up",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-009-hover-glide-up.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-009-hover-glide-up.ogg",
+      "durationMs": 62.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "hover",
+        "cursor",
+        "ui"
+      ]
+    },
+    {
+      "id": "08-010",
+      "slug": "hover-glide-down",
+      "name": "Hover Glide Down",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-010-hover-glide-down.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-010-hover-glide-down.ogg",
+      "durationMs": 62.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "hover",
+        "cursor",
+        "ui"
+      ]
+    },
+    {
+      "id": "08-011",
+      "slug": "hover-select",
+      "name": "Hover Select",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-011-hover-select.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-011-hover-select.ogg",
+      "durationMs": 57.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "hover",
+        "cursor",
+        "ui"
+      ]
+    },
+    {
+      "id": "08-012",
+      "slug": "item-equip",
+      "name": "Item Equip",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-012-item-equip.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-012-item-equip.ogg",
+      "durationMs": 182.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "item",
+        "inventory",
+        "pickup"
+      ]
+    },
+    {
+      "id": "08-013",
+      "slug": "item-pickup",
+      "name": "Item Pickup",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-013-item-pickup.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-013-item-pickup.ogg",
+      "durationMs": 152.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "item",
+        "inventory",
+        "pickup"
+      ]
+    },
+    {
+      "id": "08-014",
+      "slug": "slot-snap",
+      "name": "Slot Snap",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-014-slot-snap.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-014-slot-snap.ogg",
+      "durationMs": 192.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "item",
+        "inventory",
+        "pickup"
+      ]
+    },
+    {
+      "id": "08-015",
+      "slug": "ammo-pickup",
+      "name": "Ammo Pickup",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-015-ammo-pickup.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-015-ammo-pickup.ogg",
+      "durationMs": 132.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "item",
+        "inventory",
+        "pickup"
+      ]
+    },
+    {
+      "id": "08-016",
+      "slug": "key-pickup",
+      "name": "Key Pickup",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-016-key-pickup.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-016-key-pickup.ogg",
+      "durationMs": 162.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "item",
+        "inventory",
+        "pickup"
+      ]
+    },
+    {
+      "id": "08-017",
+      "slug": "count-3",
+      "name": "Count 3",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-017-count-3.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-017-count-3.ogg",
+      "durationMs": 222.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "countdown",
+        "timer",
+        "go"
+      ]
+    },
+    {
+      "id": "08-018",
+      "slug": "count-2",
+      "name": "Count 2",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-018-count-2.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-018-count-2.ogg",
+      "durationMs": 222.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "countdown",
+        "timer",
+        "go"
+      ]
+    },
+    {
+      "id": "08-019",
+      "slug": "count-1",
+      "name": "Count 1",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-019-count-1.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-019-count-1.ogg",
+      "durationMs": 222.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "countdown",
+        "timer",
+        "go"
+      ]
+    },
+    {
+      "id": "08-020",
+      "slug": "count-go",
+      "name": "Count Go",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-020-count-go.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-020-count-go.ogg",
+      "durationMs": 402.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "countdown",
+        "timer",
+        "go"
+      ]
+    },
+    {
+      "id": "08-021",
+      "slug": "reward-sparkle",
+      "name": "Reward Sparkle",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-021-reward-sparkle.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-021-reward-sparkle.ogg",
+      "durationMs": 622.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "sparkle",
+        "reward",
+        "collect"
+      ]
+    },
+    {
+      "id": "08-022",
+      "slug": "star-collect",
+      "name": "Star Collect",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-022-star-collect.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-022-star-collect.ogg",
+      "durationMs": 522.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "sparkle",
+        "reward",
+        "collect"
+      ]
+    },
+    {
+      "id": "08-023",
+      "slug": "gem-collect",
+      "name": "Gem Collect",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-023-gem-collect.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-023-gem-collect.ogg",
+      "durationMs": 562.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "sparkle",
+        "reward",
+        "collect"
+      ]
+    },
+    {
+      "id": "08-024",
+      "slug": "xp-gain",
+      "name": "XP Gain",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-024-xp-gain.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-024-xp-gain.ogg",
+      "durationMs": 462.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "sparkle",
+        "reward",
+        "collect"
+      ]
+    },
+    {
+      "id": "08-025",
+      "slug": "combo-sparkle",
+      "name": "Combo Sparkle",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-025-combo-sparkle.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-025-combo-sparkle.ogg",
+      "durationMs": 582.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "sparkle",
+        "reward",
+        "collect"
+      ]
+    },
+    {
+      "id": "08-026",
+      "slug": "power-up",
+      "name": "Power Up",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-026-power-up.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-026-power-up.ogg",
+      "durationMs": 802.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "power-up",
+        "boost",
+        "energy"
+      ]
+    },
+    {
+      "id": "08-027",
+      "slug": "shield-up",
+      "name": "Shield Up",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-027-shield-up.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-027-shield-up.ogg",
+      "durationMs": 752.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "shield",
+        "defense",
+        "riser"
+      ]
+    },
+    {
+      "id": "08-028",
+      "slug": "combo-hit",
+      "name": "Combo Hit",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-028-combo-hit.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-028-combo-hit.ogg",
+      "durationMs": 342.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "combo",
+        "hit",
+        "score"
+      ]
+    },
+    {
+      "id": "08-029",
+      "slug": "quest-complete",
+      "name": "Quest Complete",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-029-quest-complete.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-029-quest-complete.ogg",
+      "durationMs": 1202.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "quest",
+        "complete",
+        "chord"
+      ]
+    },
+    {
+      "id": "08-030",
+      "slug": "bonus-round",
+      "name": "Bonus Round",
+      "category": "Game & Gamification",
+      "folder": "08-Game",
+      "wavPath": "01-WAV-Studio-48kHz-24bit/08-Game/08-030-bonus-round.wav",
+      "oggPath": "02-Web-OGG/08-Game/08-030-bonus-round.ogg",
+      "durationMs": 1252.0,
+      "peakDb": -1.0,
+      "tags": [
+        "game",
+        "bonus",
+        "arp",
+        "reward"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# RaiTech demo assets — keep binaries byte-exact
+*.wav binary
+*.ogg binary
+*.png binary
+*.zip binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.mp3 binary

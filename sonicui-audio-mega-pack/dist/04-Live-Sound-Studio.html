@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SonicUI Audio Mega Pack · Offline Live Sound Studio</title>
+<meta name="description" content="Offline Web Audio studio for the 240-sound SonicUI Audio Mega Pack: spectrum visualiser, pitch control and instant search with zero dependencies." />
+<meta name="theme-color" content="#F8FAFC" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233B49DF'/%3E%3Cpath d='M8 16h1.5M12 12v8M16 9v14M20 12v8M24 16h0' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+
+:root {
+  color-scheme: light;
+  --card: #FFFFFF;
+  --ink: #0F172A;
+  --body-c: #475569;
+  --muted: #64748B;
+  --faint: #94A3B8;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
+  --indigo: #3B49DF;
+  --sky: #0EA5E9;
+  --mint: #059669;
+  --mint-50: #ECFDF5;
+  --mint-200: #A7F3D0;
+  --radius-lg: 26px;
+  --radius-md: 20px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 20px rgba(15, 23, 42, 0.04);
+  --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+body {
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.45;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 50%, #ECFDF5 100%);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 620px at 88% -12%, rgba(191, 219, 254, 0.55), transparent 62%),
+    radial-gradient(820px 640px at -12% 108%, rgba(167, 243, 208, 0.42), transparent 60%),
+    radial-gradient(760px 520px at 48% 40%, rgba(219, 234, 254, 0.35), transparent 65%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: radial-gradient(rgba(100, 116, 139, 0.16) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(115deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0.22));
+  mask-image: linear-gradient(115deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0.22));
+}
+a { color: inherit; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid rgba(59, 73, 223, 0.55); outline-offset: 2px; border-radius: 10px; }
+.page { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px) 64px; }
+kbd {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--body-c);
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+
+
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 22px 0 6px; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--indigo), var(--sky));
+  box-shadow: 0 0 0 4px rgba(59, 73, 223, 0.12);
+}
+.nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.link { padding: 8px 4px; font-size: 13px; font-weight: 600; color: var(--body-c); text-decoration: none; transition: color 0.18s ease; }
+.link:hover { color: var(--indigo); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.btn:hover { transform: translateY(-1px); filter: saturate(115%); }
+.btn-primary {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, var(--indigo), #2563EB 55%, var(--sky));
+  box-shadow: 0 10px 26px rgba(59, 73, 223, 0.28);
+}
+.btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+
+.hero { max-width: 880px; padding: 30px 0 22px; }
+.hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--body-c);
+}
+.pill-indigo { color: var(--indigo); border-color: #DBE3FF; background: #F7F9FF; }
+.pill-mint { color: var(--mint); border-color: var(--mint-200); background: var(--mint-50); }
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(36px, 5.2vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+h1 span {
+  display: block;
+  color: transparent;
+  background: linear-gradient(100deg, #0F172A 18%, var(--indigo) 62%, var(--sky) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.lede { max-width: 680px; margin: 0 0 20px; font-size: clamp(14px, 1.5vw, 16px); color: var(--body-c); }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 0; padding: 0; list-style: none; }
+.stats li { display: flex; align-items: baseline; gap: 7px; }
+.stats strong { font-size: 20px; font-weight: 750; letter-spacing: -0.02em; }
+.stats span { font-size: 12px; color: var(--muted); }
+
+
+.deck {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+.viz {
+  position: relative;
+  height: 238px;
+  border: 1px solid #DCEAF8;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background:
+    radial-gradient(600px 260px at 82% -20%, rgba(191, 219, 254, 0.75), transparent 65%),
+    linear-gradient(158deg, #F7FBFF 0%, #EAF3FF 58%, #E8F8F1 100%);
+}
+.viz::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, transparent 30%, transparent 76%, rgba(255, 255, 255, 0.6) 100%);
+}
+#vizCanvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.viz-head {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+.viz-now { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.viz-titles { display: flex; flex-direction: column; min-width: 0; }
+.viz-titles strong {
+  max-width: 330px;
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.viz-titles span {
+  max-width: 330px;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.viz-state {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.viz-state.is-live {
+  color: #FFFFFF;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--indigo), var(--sky));
+  box-shadow: 0 6px 16px rgba(59, 73, 223, 0.30);
+}
+.viz-foot {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.viz-duration {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  font-weight: 700;
+  color: var(--body-c);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.control {
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFFFFF, #F8FBFF);
+}
+.control-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.control-head output {
+  font-size: 12.5px;
+  font-weight: 750;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
+}
+.slide-row { display: flex; align-items: center; gap: 10px; }
+input[type="range"] { flex: 1; min-width: 0; height: 22px; accent-color: var(--indigo); cursor: pointer; }
+.mini {
+  flex: 0 0 auto;
+  min-width: 58px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--body-c);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.mini:hover { border-color: #BFD7F3; color: var(--indigo); }
+.mini.is-active {
+  color: #FFFFFF;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--indigo), var(--sky));
+}
+.control-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 2px 3px 0;
+  border: 0;
+  background: transparent;
+}
+.control-meta > div { display: flex; flex-direction: column; gap: 2px; }
+.meta-label { font-size: 9.5px; font-weight: 750; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+.control-meta strong { font-size: 11.5px; font-weight: 650; color: var(--body-c); }
+
+
+.id-badge {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border: 1px solid #E0E7FF;
+  border-radius: 7px;
+  background: #EEF2FF;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
+}
+
+.catalog { margin-top: 26px; }
+.toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.search-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.search-box { position: relative; display: flex; align-items: center; flex: 1 1 320px; min-width: 0; }
+.search-box svg { position: absolute; left: 14px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+.search-box input {
+  width: 100%;
+  padding: 13px 16px 13px 42px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  font-size: 14px;
+  color: var(--ink);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.search-box input::placeholder { color: var(--faint); }
+.search-box input:focus { outline: none; border-color: #A5B4FC; box-shadow: 0 0 0 4px rgba(59, 73, 223, 0.12); }
+.results { font-size: 12px; font-weight: 650; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.filters { display: flex; gap: 8px; max-width: 100%; padding: 2px 2px 6px; overflow-x: auto; scrollbar-width: thin; }
+.filters::-webkit-scrollbar { height: 6px; }
+.filters::-webkit-scrollbar-thumb { border-radius: 999px; background: #DBE3EE; }
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--body-c);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.filter span { font-size: 11px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+.filter:hover { border-color: #BFD7F3; color: var(--ink); }
+.filter.is-active {
+  color: #FFFFFF;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--indigo), #2563EB 60%, var(--sky));
+  box-shadow: 0 10px 22px rgba(59, 73, 223, 0.26);
+}
+.filter.is-active span { color: rgba(255, 255, 255, 0.82); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(252px, 1fr)); gap: 14px; }
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.card:hover { transform: translateY(-2px); border-color: #CFE0F5; box-shadow: 0 18px 36px rgba(15, 23, 42, 0.09); }
+.card.playing {
+  border-color: rgba(59, 73, 223, 0.45);
+  box-shadow: 0 0 0 3px rgba(59, 73, 223, 0.10), 0 18px 40px rgba(59, 73, 223, 0.16);
+}
+.card-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.play-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--indigo), var(--sky));
+  box-shadow: 0 8px 18px rgba(59, 73, 223, 0.28);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.play-btn:hover { transform: scale(1.04); }
+.play-btn svg { width: 14px; height: 14px; margin-left: 1px; }
+.card.playing .play-btn::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid rgba(59, 73, 223, 0.35);
+  border-radius: 50%;
+  animation: sonic-pulse 1.3s ease-out infinite;
+}
+.card.playing .play-btn { animation: sonic-breathe 1.5s ease-in-out infinite; }
+@keyframes sonic-pulse {
+  0% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+@keyframes sonic-breathe {
+  0%, 100% { box-shadow: 0 8px 18px rgba(59, 73, 223, 0.28); }
+  50% { box-shadow: 0 10px 24px rgba(14, 165, 233, 0.42); }
+}
+.card-title { flex: 1; min-width: 0; }
+.card-title h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-title p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cat-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--indigo); }
+.cat-1 { background: #3B49DF; }
+.cat-2 { background: #0EA5E9; }
+.cat-3 { background: #8B5CF6; }
+.cat-4 { background: #059669; }
+.cat-5 { background: #F59E0B; }
+.cat-6 { background: #F43F5E; }
+.cat-7 { background: #14B8A6; }
+.cat-0 { background: #2563EB; }
+.card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dur {
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #F1F5F9;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--body-c);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+
+.card-foot { display: flex; gap: 8px; margin-top: auto; }
+.act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #FFFFFF;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--body-c);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.act:hover { border-color: #BFD7F3; color: var(--ink); background: #F8FBFF; }
+.act-wav { color: var(--indigo); border-color: #DBE3FF; background: #F7F9FF; }
+.act-wav:hover { color: var(--indigo); border-color: #B9C7FF; background: #EEF3FF; }
+.act.is-done { color: var(--mint); border-color: var(--mint-200); background: var(--mint-50); }
+.empty {
+  padding: 44px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.empty[hidden] { display: none; }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.footer a { font-weight: 600; color: var(--indigo); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100vw - 32px);
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #0F172A;
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.34);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.toast::before { content: ""; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #34D399; }
+.toast.is-error::before { background: #F87171; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.offline-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid #FDE68A;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+  box-shadow: 0 12px 30px rgba(180, 120, 20, 0.10);
+}
+body.offline .offline-banner { display: flex; }
+.ob-text { display: flex; flex-direction: column; gap: 3px; flex: 1 1 320px; min-width: 0; }
+.ob-text strong { font-size: 13px; color: #92400E; }
+.ob-text span { font-size: 12px; line-height: 1.5; color: #A16207; }
+.ob-text code {
+  padding: 1px 5px;
+  border: 1px solid #FDE68A;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #92400E;
+}
+.ob-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn-pick { position: relative; overflow: hidden; }
+.ob-status {
+  padding: 5px 10px;
+  border: 1px solid #FDE68A;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 11.5px;
+  font-weight: 650;
+  color: #92400E;
+  white-space: nowrap;
+}
+
+
+@media (min-width: 981px) {
+  .filters { flex-wrap: wrap; overflow-x: visible; }
+}
+@media (max-width: 980px) {
+  .deck { grid-template-columns: minmax(0, 1fr); }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .control-meta { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 0 4px; }
+}
+@media (max-width: 720px) {
+  .nav { padding-top: 16px; }
+  .hero { padding-top: 22px; }
+  .deck { position: static; padding: 10px; border-radius: 22px; }
+  .viz { height: 196px; }
+  .viz-titles strong { max-width: 200px; }
+  .controls { grid-template-columns: 1fr; }
+  .control-meta { display: none; }
+  .card { padding: 13px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); }
+}
+@media (max-width: 420px) {
+  .brand { padding: 8px 14px 8px 12px; font-size: 10.5px; letter-spacing: 0.12em; }
+  .btn { padding: 10px 14px; font-size: 12px; }
+  .viz-titles span { display: none; }
+  .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="nav">
+    <a class="brand" href="https://raitechai.blogspot.com" target="_blank" rel="noopener">
+      <span class="dot" aria-hidden="true"></span>
+      <span>RaiTech Digital Studio</span>
+    </a>
+    <div class="nav-actions">
+      <span class="pill pill-indigo">Offline Build</span>
+      <a class="link" href="https://raitechai.blogspot.com" target="_blank" rel="noopener">Studio Blog <span aria-hidden="true">&#8599;</span></a>
+      
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badges">
+      <span class="pill pill-indigo">Audio &amp; SFX</span>
+      <span class="pill">240 Sounds</span>
+      <span class="pill">48 kHz &middot; 24-bit</span>
+      <span class="pill pill-mint">Zero Dependencies</span>
+    </div>
+    <h1>SonicUI Audio <span>Mega Pack</span></h1>
+    <p class="lede">
+      A complete procedural UI sound library, decoded on demand and rendered live with the Web Audio API.
+      Search all 240 cues, audition them through the studio deck, copy the snippet and ship it.
+    </p>
+    <ul class="stats">
+      <li><strong>240</strong><span>sounds</span></li>
+      <li><strong>8</strong><span>categories</span></li>
+      <li><strong>480</strong><span>audio files</span></li>
+      <li><strong>48 kHz</strong><span>sample rate</span></li>
+      <li><strong>24-bit</strong><span>PCM masters</span></li>
+    </ul>
+  </section>
+
+  <div class="offline-banner" id="offlineBanner">
+    <div class="ob-text">
+      <strong>Offline studio mode</strong>
+      <span>
+        Browsers block <code>fetch()</code> requests on <code>file://</code> pages.
+        Select your extracted <code>dist</code> folder once and all 240 sounds play straight from disk.
+      </span>
+    </div>
+    <div class="ob-actions">
+      <button type="button" class="btn btn-primary" id="folderBtn">Choose dist folder</button>
+      <input id="folderPicker" type="file" webkitdirectory directory multiple hidden />
+      <span class="ob-status" id="folderStatus">No folder selected</span>
+    </div>
+  </div>
+
+  <section class="deck" aria-label="Live sound studio">
+    <div class="viz">
+      <canvas id="vizCanvas" role="img" aria-label="Real-time frequency spectrum and waveform visualiser"></canvas>
+      <div class="viz-head">
+        <div class="viz-now">
+          <span class="id-badge" id="vizId">&mdash;</span>
+          <div class="viz-titles">
+            <strong id="vizName">Pick a sound to begin</strong>
+            <span id="vizCat">Live Web Audio engine</span>
+          </div>
+        </div>
+        <span class="viz-state" id="vizState">Ready</span>
+      </div>
+      <div class="viz-foot">
+        <span class="viz-duration" id="vizDur">&mdash; ms</span>
+        <span>Press <kbd>Space</kbd> to replay &middot; <span id="vizRate">1.00&times;</span></span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control">
+        <div class="control-head">
+          <label for="rate">Pitch / Speed</label>
+          <output id="rateVal" for="rate">1.00&times;</output>
+        </div>
+        <div class="slide-row">
+          <input id="rate" type="range" min="0.75" max="1.5" step="0.01" value="1" aria-label="Playback rate" />
+          <button type="button" class="mini" id="rateReset" title="Reset playback rate to 1.0x">1.0&times;</button>
+        </div>
+      </div>
+      <div class="control">
+        <div class="control-head">
+          <label for="volume">Master Volume</label>
+          <output id="volVal" for="volume">85%</output>
+        </div>
+        <div class="slide-row">
+          <input id="volume" type="range" min="0" max="100" step="1" value="85" aria-label="Master volume" />
+          <button type="button" class="mini" id="muteBtn" aria-pressed="false" title="Mute output">Mute</button>
+        </div>
+      </div>
+      <div class="control control-meta">
+        <div><span class="meta-label">Engine</span><strong>AudioContext + Analyser</strong></div>
+        <div><span class="meta-label">FFT</span><strong>256 bins</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" aria-label="Sound catalog">
+    <div class="toolbar">
+      <div class="search-row">
+        <label class="search-box" for="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="search" type="search" placeholder="Search 240 sounds by name, id, slug or tag&hellip;" autocomplete="off" spellcheck="false" />
+        </label>
+        <span class="results" id="results">240 of 240 sounds</span>
+      </div>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter by category"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>No sounds match that search. Try a shorter keyword or pick another category.</div>
+  </section>
+
+  <footer class="footer">
+    <span>SonicUI Audio Mega Pack &middot; v1.0.0 &middot; 240 sounds &middot; 480 audio files + TypeScript SDK &middot; build 2026-12-04</span>
+    <span>RaiTech Digital Studio &middot; <a href="https://raitechai.blogspot.com" target="_blank" rel="noopener">raitechai.blogspot.com</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+
+/*SONIC_DATA*/const DATA = {"pack":"SonicUI Audio Mega Pack","version":"1.0.0","vendor":"RaiTech Digital Studio","generated":"2026-12-04T06:36:46Z","format":{"studio":{"container":"PCM WAV","sampleRate":48000,"bitDepth":24,"channels":2},"web":{"container":"OGG Vorbis","quality":"5","sampleRate":48000,"channels":2},"peakDb":-1.0},"categories":[{"index":1,"title":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","count":30},{"index":2,"title":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","count":30},{"index":3,"title":"Notifications & Alerts","folder":"03-Notifications","count":30},{"index":4,"title":"Success & Completion","folder":"04-Success","count":30},{"index":5,"title":"Errors, Warnings & Undo","folder":"05-Errors","count":30},{"index":6,"title":"Transitions & Navigation","folder":"06-Transitions","count":30},{"index":7,"title":"AI, Tech & Data","folder":"07-AI-Tech","count":30},{"index":8,"title":"Game & Gamification","folder":"08-Game","count":30}],"sounds":[{"id":"01-001","slug":"linear-switch","name":"Linear Switch","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-001-linear-switch.ogg","wav":"01-Tactile-Clicks/01-001-linear-switch.wav","durationMs":117.0,"tags":["switch","mechanical","click","keycap"]},{"id":"01-002","slug":"tactile-switch","name":"Tactile Switch","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-002-tactile-switch.ogg","wav":"01-Tactile-Clicks/01-002-tactile-switch.wav","durationMs":127.0,"tags":["switch","mechanical","click","keycap"]},{"id":"01-003","slug":"clicky-switch","name":"Clicky Switch","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-003-clicky-switch.ogg","wav":"01-Tactile-Clicks/01-003-clicky-switch.wav","durationMs":137.0,"tags":["switch","mechanical","click","keycap"]},{"id":"01-004","slug":"silent-switch","name":"Silent Switch","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-004-silent-switch.ogg","wav":"01-Tactile-Clicks/01-004-silent-switch.wav","durationMs":102.0,"tags":["switch","mechanical","click","keycap"]},{"id":"01-005","slug":"heavy-switch","name":"Heavy Switch","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-005-heavy-switch.ogg","wav":"01-Tactile-Clicks/01-005-heavy-switch.wav","durationMs":152.0,"tags":["switch","mechanical","click","keycap"]},{"id":"01-006","slug":"optical-switch","name":"Optical Switch","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-006-optical-switch.ogg","wav":"01-Tactile-Clicks/01-006-optical-switch.wav","durationMs":97.0,"tags":["switch","mechanical","click","keycap"]},{"id":"01-007","slug":"alps-switch","name":"Alps Switch","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-007-alps-switch.ogg","wav":"01-Tactile-Clicks/01-007-alps-switch.wav","durationMs":132.0,"tags":["switch","mechanical","click","keycap"]},{"id":"01-008","slug":"topre-switch","name":"Topre Switch","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-008-topre-switch.ogg","wav":"01-Tactile-Clicks/01-008-topre-switch.wav","durationMs":147.0,"tags":["switch","mechanical","click","keycap"]},{"id":"01-009","slug":"glass-tap-soft","name":"Glass Tap Soft","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-009-glass-tap-soft.ogg","wav":"01-Tactile-Clicks/01-009-glass-tap-soft.wav","durationMs":342.0,"tags":["glass","tap","haptic","resonant"]},{"id":"01-010","slug":"glass-tap-bright","name":"Glass Tap Bright","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-010-glass-tap-bright.ogg","wav":"01-Tactile-Clicks/01-010-glass-tap-bright.wav","durationMs":262.0,"tags":["glass","tap","haptic","resonant"]},{"id":"01-011","slug":"glass-tap-low","name":"Glass Tap Low","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-011-glass-tap-low.ogg","wav":"01-Tactile-Clicks/01-011-glass-tap-low.wav","durationMs":422.0,"tags":["glass","tap","haptic","resonant"]},{"id":"01-012","slug":"crystal-tap","name":"Crystal Tap","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-012-crystal-tap.ogg","wav":"01-Tactile-Clicks/01-012-crystal-tap.wav","durationMs":302.0,"tags":["glass","tap","haptic","resonant"]},{"id":"01-013","slug":"thin-glass-tap","name":"Thin Glass Tap","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-013-thin-glass-tap.ogg","wav":"01-Tactile-Clicks/01-013-thin-glass-tap.wav","durationMs":222.0,"tags":["glass","tap","haptic","resonant"]},{"id":"01-014","slug":"matte-click","name":"Matte Click","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-014-matte-click.ogg","wav":"01-Tactile-Clicks/01-014-matte-click.wav","durationMs":87.0,"tags":["click","matte","ui","damped"]},{"id":"01-015","slug":"soft-click","name":"Soft Click","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-015-soft-click.ogg","wav":"01-Tactile-Clicks/01-015-soft-click.wav","durationMs":97.0,"tags":["click","matte","ui","damped"]},{"id":"01-016","slug":"dry-click","name":"Dry Click","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-016-dry-click.ogg","wav":"01-Tactile-Clicks/01-016-dry-click.wav","durationMs":72.0,"tags":["click","matte","ui","damped"]},{"id":"01-017","slug":"rubber-click","name":"Rubber Click","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-017-rubber-click.ogg","wav":"01-Tactile-Clicks/01-017-rubber-click.wav","durationMs":112.0,"tags":["click","matte","ui","damped"]},{"id":"01-018","slug":"wood-tap","name":"Wood Tap","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-018-wood-tap.ogg","wav":"01-Tactile-Clicks/01-018-wood-tap.wav","durationMs":452.0,"tags":["wood","ceramic","tap","organic"]},{"id":"01-019","slug":"ceramic-tap","name":"Ceramic Tap","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-019-ceramic-tap.ogg","wav":"01-Tactile-Clicks/01-019-ceramic-tap.wav","durationMs":622.0,"tags":["wood","ceramic","tap","organic"]},{"id":"01-020","slug":"porcelain-tap","name":"Porcelain Tap","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-020-porcelain-tap.ogg","wav":"01-Tactile-Clicks/01-020-porcelain-tap.wav","durationMs":502.0,"tags":["wood","ceramic","tap","organic"]},{"id":"01-021","slug":"bamboo-tap","name":"Bamboo Tap","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-021-bamboo-tap.ogg","wav":"01-Tactile-Clicks/01-021-bamboo-tap.wav","durationMs":552.0,"tags":["wood","ceramic","tap","organic"]},{"id":"01-022","slug":"stone-tap","name":"Stone Tap","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-022-stone-tap.ogg","wav":"01-Tactile-Clicks/01-022-stone-tap.wav","durationMs":302.0,"tags":["wood","ceramic","tap","organic"]},{"id":"01-023","slug":"clay-tap","name":"Clay Tap","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-023-clay-tap.ogg","wav":"01-Tactile-Clicks/01-023-clay-tap.wav","durationMs":222.0,"tags":["wood","ceramic","tap","organic"]},{"id":"01-024","slug":"scroll-tick-light","name":"Scroll Tick Light","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-024-scroll-tick-light.ogg","wav":"01-Tactile-Clicks/01-024-scroll-tick-light.wav","durationMs":57.0,"tags":["tick","scroll","dial","encoder"]},{"id":"01-025","slug":"scroll-tick-heavy","name":"Scroll Tick Heavy","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-025-scroll-tick-heavy.ogg","wav":"01-Tactile-Clicks/01-025-scroll-tick-heavy.wav","durationMs":72.0,"tags":["tick","scroll","dial","encoder"]},{"id":"01-026","slug":"wheel-notch","name":"Wheel Notch","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-026-wheel-notch.ogg","wav":"01-Tactile-Clicks/01-026-wheel-notch.wav","durationMs":82.0,"tags":["tick","scroll","dial","encoder"]},{"id":"01-027","slug":"dial-tick","name":"Dial Tick","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-027-dial-tick.ogg","wav":"01-Tactile-Clicks/01-027-dial-tick.wav","durationMs":77.0,"tags":["tick","scroll","dial","encoder"]},{"id":"01-028","slug":"encoder-tick","name":"Encoder Tick","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-028-encoder-tick.ogg","wav":"01-Tactile-Clicks/01-028-encoder-tick.wav","durationMs":47.0,"tags":["tick","scroll","dial","encoder"]},{"id":"01-029","slug":"ratchet-tick","name":"Ratchet Tick","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-029-ratchet-tick.ogg","wav":"01-Tactile-Clicks/01-029-ratchet-tick.wav","durationMs":302.0,"tags":["ratchet","mechanism","tick"]},{"id":"01-030","slug":"platter-tick","name":"Platter Tick","category":"Tactile Clicks & Taps","folder":"01-Tactile-Clicks","ogg":"01-Tactile-Clicks/01-030-platter-tick.ogg","wav":"01-Tactile-Clicks/01-030-platter-tick.wav","durationMs":342.0,"tags":["platter","turntable","tick"]},{"id":"02-001","slug":"toggle-on-a","name":"Toggle On A","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-001-toggle-on-a.ogg","wav":"02-Switches-Toggles/02-001-toggle-on-a.wav","durationMs":200.0,"tags":["toggle","switch","on","off","hardware"]},{"id":"02-002","slug":"toggle-on-b","name":"Toggle On B","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-002-toggle-on-b.ogg","wav":"02-Switches-Toggles/02-002-toggle-on-b.wav","durationMs":190.0,"tags":["toggle","switch","on","off","hardware"]},{"id":"02-003","slug":"toggle-on-c","name":"Toggle On C","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-003-toggle-on-c.ogg","wav":"02-Switches-Toggles/02-003-toggle-on-c.wav","durationMs":174.0,"tags":["toggle","switch","on","off","hardware"]},{"id":"02-004","slug":"toggle-off-a","name":"Toggle Off A","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-004-toggle-off-a.ogg","wav":"02-Switches-Toggles/02-004-toggle-off-a.wav","durationMs":200.0,"tags":["toggle","switch","on","off","hardware"]},{"id":"02-005","slug":"toggle-off-b","name":"Toggle Off B","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-005-toggle-off-b.ogg","wav":"02-Switches-Toggles/02-005-toggle-off-b.wav","durationMs":192.0,"tags":["toggle","switch","on","off","hardware"]},{"id":"02-006","slug":"toggle-off-c","name":"Toggle Off C","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-006-toggle-off-c.ogg","wav":"02-Switches-Toggles/02-006-toggle-off-c.wav","durationMs":177.0,"tags":["toggle","switch","on","off","hardware"]},{"id":"02-007","slug":"toggle-on-soft","name":"Toggle On Soft","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-007-toggle-on-soft.ogg","wav":"02-Switches-Toggles/02-007-toggle-on-soft.wav","durationMs":227.0,"tags":["toggle","switch","on","off","hardware"]},{"id":"02-008","slug":"toggle-off-soft","name":"Toggle Off Soft","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-008-toggle-off-soft.ogg","wav":"02-Switches-Toggles/02-008-toggle-off-soft.wav","durationMs":227.0,"tags":["toggle","switch","on","off","hardware"]},{"id":"02-009","slug":"magnet-snap-light","name":"Magnet Snap Light","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-009-magnet-snap-light.ogg","wav":"02-Switches-Toggles/02-009-magnet-snap-light.wav","durationMs":162.0,"tags":["magnet","snap","attach","hardware"]},{"id":"02-010","slug":"magnet-snap-strong","name":"Magnet Snap Strong","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-010-magnet-snap-strong.ogg","wav":"02-Switches-Toggles/02-010-magnet-snap-strong.wav","durationMs":222.0,"tags":["magnet","snap","attach","hardware"]},{"id":"02-011","slug":"magnet-grid-snap","name":"Magnet Grid Snap","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-011-magnet-grid-snap.ogg","wav":"02-Switches-Toggles/02-011-magnet-grid-snap.wav","durationMs":142.0,"tags":["magnet","snap","attach","hardware"]},{"id":"02-012","slug":"magnet-detach","name":"Magnet Detach","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-012-magnet-detach.ogg","wav":"02-Switches-Toggles/02-012-magnet-detach.wav","durationMs":262.0,"tags":["magnet","snap","attach","hardware"]},{"id":"02-013","slug":"magnet-settle","name":"Magnet Settle","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-013-magnet-settle.ogg","wav":"02-Switches-Toggles/02-013-magnet-settle.wav","durationMs":302.0,"tags":["magnet","snap","attach","hardware"]},{"id":"02-014","slug":"slider-step-1","name":"Slider Step 1","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-014-slider-step-1.ogg","wav":"02-Switches-Toggles/02-014-slider-step-1.wav","durationMs":147.0,"tags":["slider","detent","drag","control"]},{"id":"02-015","slug":"slider-step-2","name":"Slider Step 2","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-015-slider-step-2.ogg","wav":"02-Switches-Toggles/02-015-slider-step-2.wav","durationMs":152.0,"tags":["slider","detent","drag","control"]},{"id":"02-016","slug":"slider-step-3","name":"Slider Step 3","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-016-slider-step-3.ogg","wav":"02-Switches-Toggles/02-016-slider-step-3.wav","durationMs":142.0,"tags":["slider","detent","drag","control"]},{"id":"02-017","slug":"slider-fine-step","name":"Slider Fine Step","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-017-slider-fine-step.ogg","wav":"02-Switches-Toggles/02-017-slider-fine-step.wav","durationMs":117.0,"tags":["slider","detent","drag","control"]},{"id":"02-018","slug":"slider-end-stop","name":"Slider End Stop","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-018-slider-end-stop.ogg","wav":"02-Switches-Toggles/02-018-slider-end-stop.wav","durationMs":212.0,"tags":["slider","detent","drag","control"]},{"id":"02-019","slug":"checkbox-check","name":"Checkbox Check","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-019-checkbox-check.ogg","wav":"02-Switches-Toggles/02-019-checkbox-check.wav","durationMs":77.0,"tags":["checkbox","radio","select","ui","tick"]},{"id":"02-020","slug":"checkbox-uncheck","name":"Checkbox Uncheck","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-020-checkbox-uncheck.ogg","wav":"02-Switches-Toggles/02-020-checkbox-uncheck.wav","durationMs":72.0,"tags":["checkbox","radio","select","ui","tick"]},{"id":"02-021","slug":"checkbox-radio","name":"Radio Select","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-021-checkbox-radio.ogg","wav":"02-Switches-Toggles/02-021-checkbox-radio.wav","durationMs":87.0,"tags":["checkbox","radio","select","ui","tick"]},{"id":"02-022","slug":"checkbox-switch-mini","name":"Mini Switch","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-022-checkbox-switch-mini.ogg","wav":"02-Switches-Toggles/02-022-checkbox-switch-mini.wav","durationMs":62.0,"tags":["checkbox","radio","select","ui","tick"]},{"id":"02-023","slug":"drawer-open","name":"Drawer Open","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-023-drawer-open.ogg","wav":"02-Switches-Toggles/02-023-drawer-open.wav","durationMs":422.0,"tags":["drawer","panel","open","close","air"]},{"id":"02-024","slug":"drawer-close","name":"Drawer Close","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-024-drawer-close.ogg","wav":"02-Switches-Toggles/02-024-drawer-close.wav","durationMs":362.0,"tags":["drawer","panel","open","close","air"]},{"id":"02-025","slug":"accordion-open","name":"Accordion Open","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-025-accordion-open.ogg","wav":"02-Switches-Toggles/02-025-accordion-open.wav","durationMs":342.0,"tags":["drawer","panel","open","close","air"]},{"id":"02-026","slug":"accordion-close","name":"Accordion Close","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-026-accordion-close.ogg","wav":"02-Switches-Toggles/02-026-accordion-close.wav","durationMs":302.0,"tags":["drawer","panel","open","close","air"]},{"id":"02-027","slug":"sheet-up","name":"Sheet Up","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-027-sheet-up.ogg","wav":"02-Switches-Toggles/02-027-sheet-up.wav","durationMs":462.0,"tags":["drawer","panel","open","close","air"]},{"id":"02-028","slug":"sheet-down","name":"Sheet Down","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-028-sheet-down.ogg","wav":"02-Switches-Toggles/02-028-sheet-down.wav","durationMs":402.0,"tags":["drawer","panel","open","close","air"]},{"id":"02-029","slug":"panel-slide","name":"Panel Slide","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-029-panel-slide.ogg","wav":"02-Switches-Toggles/02-029-panel-slide.wav","durationMs":282.0,"tags":["drawer","panel","open","close","air"]},{"id":"02-030","slug":"panel-return","name":"Panel Return","category":"Switches, Toggles & Panels","folder":"02-Switches-Toggles","ogg":"02-Switches-Toggles/02-030-panel-return.ogg","wav":"02-Switches-Toggles/02-030-panel-return.wav","durationMs":262.0,"tags":["drawer","panel","open","close","air"]},{"id":"03-001","slug":"chime-do","name":"Chime Do","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-001-chime-do.ogg","wav":"03-Notifications/03-001-chime-do.wav","durationMs":1002.0,"tags":["notification","chime","bell","alert"]},{"id":"03-002","slug":"chime-mi","name":"Chime Mi","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-002-chime-mi.ogg","wav":"03-Notifications/03-002-chime-mi.wav","durationMs":1002.0,"tags":["notification","chime","bell","alert"]},{"id":"03-003","slug":"chime-sol","name":"Chime Sol","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-003-chime-sol.ogg","wav":"03-Notifications/03-003-chime-sol.wav","durationMs":1102.0,"tags":["notification","chime","bell","alert"]},{"id":"03-004","slug":"chime-la","name":"Chime La","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-004-chime-la.ogg","wav":"03-Notifications/03-004-chime-la.wav","durationMs":1152.0,"tags":["notification","chime","bell","alert"]},{"id":"03-005","slug":"chime-do-high","name":"Chime Do High","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-005-chime-do-high.ogg","wav":"03-Notifications/03-005-chime-do-high.wav","durationMs":952.0,"tags":["notification","chime","bell","alert"]},{"id":"03-006","slug":"chime-soft-bell","name":"Chime Soft Bell","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-006-chime-soft-bell.ogg","wav":"03-Notifications/03-006-chime-soft-bell.wav","durationMs":1252.0,"tags":["notification","chime","bell","alert"]},{"id":"03-007","slug":"chime-fm-bell","name":"Chime FM Bell","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-007-chime-fm-bell.ogg","wav":"03-Notifications/03-007-chime-fm-bell.wav","durationMs":1052.0,"tags":["notification","chime","bell","alert"]},{"id":"03-008","slug":"chime-two-note","name":"Chime Two Note","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-008-chime-two-note.ogg","wav":"03-Notifications/03-008-chime-two-note.wav","durationMs":1302.0,"tags":["notification","chime","dyad"]},{"id":"03-009","slug":"glass-ping-low","name":"Glass Ping Low","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-009-glass-ping-low.ogg","wav":"03-Notifications/03-009-glass-ping-low.wav","durationMs":422.0,"tags":["glass","ping","notification","drop"]},{"id":"03-010","slug":"glass-ping-mid","name":"Glass Ping Mid","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-010-glass-ping-mid.ogg","wav":"03-Notifications/03-010-glass-ping-mid.wav","durationMs":382.0,"tags":["glass","ping","notification","drop"]},{"id":"03-011","slug":"glass-ping-high","name":"Glass Ping High","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-011-glass-ping-high.ogg","wav":"03-Notifications/03-011-glass-ping-high.wav","durationMs":302.0,"tags":["glass","ping","notification","drop"]},{"id":"03-012","slug":"glass-ping-warm","name":"Glass Ping Warm","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-012-glass-ping-warm.ogg","wav":"03-Notifications/03-012-glass-ping-warm.wav","durationMs":462.0,"tags":["glass","ping","notification","drop"]},{"id":"03-013","slug":"glass-drop","name":"Glass Drop","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-013-glass-drop.ogg","wav":"03-Notifications/03-013-glass-drop.wav","durationMs":342.0,"tags":["glass","ping","notification","drop"]},{"id":"03-014","slug":"marimba-note","name":"Marimba Note","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-014-marimba-note.ogg","wav":"03-Notifications/03-014-marimba-note.wav","durationMs":602.0,"tags":["marimba","kalimba","notification","organic"]},{"id":"03-015","slug":"marimba-double","name":"Marimba Double","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-015-marimba-double.ogg","wav":"03-Notifications/03-015-marimba-double.wav","durationMs":852.0,"tags":["marimba","kalimba","notification","organic"]},{"id":"03-016","slug":"kalimba-note","name":"Kalimba Note","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-016-kalimba-note.ogg","wav":"03-Notifications/03-016-kalimba-note.wav","durationMs":702.0,"tags":["marimba","kalimba","notification","organic"]},{"id":"03-017","slug":"kalimba-pair","name":"Kalimba Pair","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-017-kalimba-pair.ogg","wav":"03-Notifications/03-017-kalimba-pair.wav","durationMs":902.0,"tags":["marimba","kalimba","notification","organic"]},{"id":"03-018","slug":"kalimba-low","name":"Kalimba Low","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-018-kalimba-low.ogg","wav":"03-Notifications/03-018-kalimba-low.wav","durationMs":952.0,"tags":["marimba","kalimba","notification","organic"]},{"id":"03-019","slug":"marimba-roll","name":"Marimba Roll","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-019-marimba-roll.ogg","wav":"03-Notifications/03-019-marimba-roll.wav","durationMs":952.0,"tags":["marimba","arp","notification"]},{"id":"03-020","slug":"message-pop","name":"Message Pop","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-020-message-pop.ogg","wav":"03-Notifications/03-020-message-pop.wav","durationMs":162.0,"tags":["message","bubble","pop","chat"]},{"id":"03-021","slug":"message-pop-soft","name":"Message Pop Soft","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-021-message-pop-soft.ogg","wav":"03-Notifications/03-021-message-pop-soft.wav","durationMs":202.0,"tags":["message","bubble","pop","chat"]},{"id":"03-022","slug":"message-pop-double","name":"Message Pop Double","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-022-message-pop-double.ogg","wav":"03-Notifications/03-022-message-pop-double.wav","durationMs":262.0,"tags":["message","bubble","pop","chat"]},{"id":"03-023","slug":"message-bloop","name":"Message Bloop","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-023-message-bloop.ogg","wav":"03-Notifications/03-023-message-bloop.wav","durationMs":182.0,"tags":["message","bubble","pop","chat"]},{"id":"03-024","slug":"message-plip","name":"Message Plip","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-024-message-plip.ogg","wav":"03-Notifications/03-024-message-plip.wav","durationMs":132.0,"tags":["message","bubble","pop","chat"]},{"id":"03-025","slug":"alert-priority-low","name":"Alert Priority Low","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-025-alert-priority-low.ogg","wav":"03-Notifications/03-025-alert-priority-low.wav","durationMs":552.0,"tags":["alert","notification","priority","system"]},{"id":"03-026","slug":"alert-priority-high","name":"Alert Priority High","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-026-alert-priority-high.ogg","wav":"03-Notifications/03-026-alert-priority-high.wav","durationMs":502.0,"tags":["alert","notification","priority","system"]},{"id":"03-027","slug":"alert-urgent","name":"Alert Urgent","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-027-alert-urgent.ogg","wav":"03-Notifications/03-027-alert-urgent.wav","durationMs":622.0,"tags":["alert","notification","priority","system"]},{"id":"03-028","slug":"alert-reminder","name":"Alert Reminder","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-028-alert-reminder.ogg","wav":"03-Notifications/03-028-alert-reminder.wav","durationMs":582.0,"tags":["alert","notification","priority","system"]},{"id":"03-029","slug":"alert-attention","name":"Alert Attention","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-029-alert-attention.ogg","wav":"03-Notifications/03-029-alert-attention.wav","durationMs":482.0,"tags":["alert","notification","priority","system"]},{"id":"03-030","slug":"alert-confirm-ping","name":"Alert Confirm Ping","category":"Notifications & Alerts","folder":"03-Notifications","ogg":"03-Notifications/03-030-alert-confirm-ping.ogg","wav":"03-Notifications/03-030-alert-confirm-ping.wav","durationMs":302.0,"tags":["alert","notification","priority","system"]},{"id":"04-001","slug":"checkout-confirm","name":"Checkout Confirm","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-001-checkout-confirm.ogg","wav":"04-Success/04-001-checkout-confirm.wav","durationMs":1052.0,"tags":["success","confirm","payment","chord"]},{"id":"04-002","slug":"payment-success","name":"Payment Success","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-002-payment-success.ogg","wav":"04-Success/04-002-payment-success.wav","durationMs":1302.0,"tags":["success","confirm","payment","chord"]},{"id":"04-003","slug":"payment-verified","name":"Payment Verified","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-003-payment-verified.ogg","wav":"04-Success/04-003-payment-verified.wav","durationMs":1252.0,"tags":["success","confirm","payment","chord"]},{"id":"04-004","slug":"receipt-confirm","name":"Receipt Confirm","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-004-receipt-confirm.ogg","wav":"04-Success/04-004-receipt-confirm.wav","durationMs":852.0,"tags":["success","confirm","payment","chord"]},{"id":"04-005","slug":"card-approved","name":"Card Approved","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-005-card-approved.ogg","wav":"04-Success/04-005-card-approved.wav","durationMs":1102.0,"tags":["success","confirm","payment","chord"]},{"id":"04-006","slug":"cash-register-done","name":"Cash Register Done","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-006-cash-register-done.ogg","wav":"04-Success/04-006-cash-register-done.wav","durationMs":952.0,"tags":["success","confirm","payment","chord"]},{"id":"04-007","slug":"upload-complete","name":"Upload Complete","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-007-upload-complete.ogg","wav":"04-Success/04-007-upload-complete.wav","durationMs":682.0,"tags":["success","riser","upload","sync","transfer"]},{"id":"04-008","slug":"upload-finish-soft","name":"Upload Finish Soft","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-008-upload-finish-soft.ogg","wav":"04-Success/04-008-upload-finish-soft.wav","durationMs":802.0,"tags":["success","riser","upload","sync","transfer"]},{"id":"04-009","slug":"transfer-done","name":"Transfer Done","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-009-transfer-done.ogg","wav":"04-Success/04-009-transfer-done.wav","durationMs":552.0,"tags":["success","riser","upload","sync","transfer"]},{"id":"04-010","slug":"cloud-sync-done","name":"Cloud Sync Done","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-010-cloud-sync-done.ogg","wav":"04-Success/04-010-cloud-sync-done.wav","durationMs":902.0,"tags":["success","riser","upload","sync","transfer"]},{"id":"04-011","slug":"download-complete","name":"Download Complete","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-011-download-complete.ogg","wav":"04-Success/04-011-download-complete.wav","durationMs":622.0,"tags":["success","riser","upload","sync","transfer"]},{"id":"04-012","slug":"task-complete-arp","name":"Task Complete Arp","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-012-task-complete-arp.ogg","wav":"04-Success/04-012-task-complete-arp.wav","durationMs":1102.0,"tags":["success","arpeggio","complete","task"]},{"id":"04-013","slug":"task-done-triad","name":"Task Done Triad","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-013-task-done-triad.ogg","wav":"04-Success/04-013-task-done-triad.wav","durationMs":802.0,"tags":["success","arpeggio","complete","task"]},{"id":"04-014","slug":"checklist-done","name":"Checklist Done","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-014-checklist-done.ogg","wav":"04-Success/04-014-checklist-done.wav","durationMs":702.0,"tags":["success","arpeggio","complete","task"]},{"id":"04-015","slug":"arp-up-four","name":"Arp Up Four","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-015-arp-up-four.ogg","wav":"04-Success/04-015-arp-up-four.wav","durationMs":952.0,"tags":["success","arpeggio","complete","task"]},{"id":"04-016","slug":"arp-up-five","name":"Arp Up Five","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-016-arp-up-five.ogg","wav":"04-Success/04-016-arp-up-five.wav","durationMs":1152.0,"tags":["success","arpeggio","complete","task"]},{"id":"04-017","slug":"arp-sparkle","name":"Arp Sparkle","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-017-arp-sparkle.ogg","wav":"04-Success/04-017-arp-sparkle.wav","durationMs":902.0,"tags":["success","arpeggio","complete","task"]},{"id":"04-018","slug":"level-up-small","name":"Level Up Small","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-018-level-up-small.ogg","wav":"04-Success/04-018-level-up-small.wav","durationMs":552.0,"tags":["success","power-up","level","milestone"]},{"id":"04-019","slug":"level-up-mid","name":"Level Up Mid","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-019-level-up-mid.ogg","wav":"04-Success/04-019-level-up-mid.wav","durationMs":702.0,"tags":["success","power-up","level","milestone"]},{"id":"04-020","slug":"level-up-big","name":"Level Up Big","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-020-level-up-big.ogg","wav":"04-Success/04-020-level-up-big.wav","durationMs":1002.0,"tags":["success","power-up","level","milestone"]},{"id":"04-021","slug":"rank-up","name":"Rank Up","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-021-rank-up.ogg","wav":"04-Success/04-021-rank-up.wav","durationMs":902.0,"tags":["success","power-up","level","milestone"]},{"id":"04-022","slug":"trophy-unlock","name":"Trophy Unlock","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-022-trophy-unlock.ogg","wav":"04-Success/04-022-trophy-unlock.wav","durationMs":1452.0,"tags":["success","trophy","reward","chord"]},{"id":"04-023","slug":"achievement-ping","name":"Achievement Ping","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-023-achievement-ping.ogg","wav":"04-Success/04-023-achievement-ping.wav","durationMs":1202.0,"tags":["success","ping","achievement"]},{"id":"04-024","slug":"sync-verified","name":"Sync Verified","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-024-sync-verified.ogg","wav":"04-Success/04-024-sync-verified.wav","durationMs":362.0,"tags":["success","verified","sync","system"]},{"id":"04-025","slug":"cloud-check","name":"Cloud Check","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-025-cloud-check.ogg","wav":"04-Success/04-025-cloud-check.wav","durationMs":302.0,"tags":["success","verified","sync","system"]},{"id":"04-026","slug":"verified-tone","name":"Verified Tone","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-026-verified-tone.ogg","wav":"04-Success/04-026-verified-tone.wav","durationMs":422.0,"tags":["success","verified","sync","system"]},{"id":"04-027","slug":"secure-confirm","name":"Secure Confirm","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-027-secure-confirm.ogg","wav":"04-Success/04-027-secure-confirm.wav","durationMs":482.0,"tags":["success","verified","sync","system"]},{"id":"04-028","slug":"linked-devices","name":"Linked Devices","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-028-linked-devices.ogg","wav":"04-Success/04-028-linked-devices.wav","durationMs":502.0,"tags":["success","verified","sync","system"]},{"id":"04-029","slug":"badge-granted","name":"Badge Granted","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-029-badge-granted.ogg","wav":"04-Success/04-029-badge-granted.wav","durationMs":442.0,"tags":["success","verified","sync","system"]},{"id":"04-030","slug":"streak-complete","name":"Streak Complete","category":"Success & Completion","folder":"04-Success","ogg":"04-Success/04-030-streak-complete.ogg","wav":"04-Success/04-030-streak-complete.wav","durationMs":542.0,"tags":["success","verified","sync","system"]},{"id":"05-001","slug":"soft-reject","name":"Soft Reject","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-001-soft-reject.ogg","wav":"05-Errors/05-001-soft-reject.wav","durationMs":222.0,"tags":["error","reject","thud","invalid"]},{"id":"05-002","slug":"muted-reject","name":"Muted Reject","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-002-muted-reject.ogg","wav":"05-Errors/05-002-muted-reject.wav","durationMs":242.0,"tags":["error","reject","thud","invalid"]},{"id":"05-003","slug":"low-reject","name":"Low Reject","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-003-low-reject.ogg","wav":"05-Errors/05-003-low-reject.wav","durationMs":302.0,"tags":["error","reject","thud","invalid"]},{"id":"05-004","slug":"body-reject","name":"Body Reject","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-004-body-reject.ogg","wav":"05-Errors/05-004-body-reject.wav","durationMs":202.0,"tags":["error","reject","thud","invalid"]},{"id":"05-005","slug":"punch-reject","name":"Punch Reject","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-005-punch-reject.ogg","wav":"05-Errors/05-005-punch-reject.wav","durationMs":262.0,"tags":["error","reject","thud","invalid"]},{"id":"05-006","slug":"damped-block","name":"Damped Block","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-006-damped-block.ogg","wav":"05-Errors/05-006-damped-block.wav","durationMs":282.0,"tags":["error","reject","thud","invalid"]},{"id":"05-007","slug":"error-double-a","name":"Error Double A","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-007-error-double-a.ogg","wav":"05-Errors/05-007-error-double-a.wav","durationMs":522.0,"tags":["error","invalid","double","pulse"]},{"id":"05-008","slug":"error-double-b","name":"Error Double B","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-008-error-double-b.ogg","wav":"05-Errors/05-008-error-double-b.wav","durationMs":522.0,"tags":["error","invalid","double","pulse"]},{"id":"05-009","slug":"error-double-soft","name":"Error Double Soft","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-009-error-double-soft.ogg","wav":"05-Errors/05-009-error-double-soft.wav","durationMs":522.0,"tags":["error","invalid","double","pulse"]},{"id":"05-010","slug":"error-double-low","name":"Error Double Low","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-010-error-double-low.ogg","wav":"05-Errors/05-010-error-double-low.wav","durationMs":522.0,"tags":["error","invalid","double","pulse"]},{"id":"05-011","slug":"error-double-high","name":"Error Double High","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-011-error-double-high.ogg","wav":"05-Errors/05-011-error-double-high.wav","durationMs":522.0,"tags":["error","invalid","double","pulse"]},{"id":"05-012","slug":"error-triple","name":"Error Triple","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-012-error-triple.ogg","wav":"05-Errors/05-012-error-triple.wav","durationMs":522.0,"tags":["error","invalid","double","pulse"]},{"id":"05-013","slug":"warning-damped","name":"Warning Damped","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-013-warning-damped.ogg","wav":"05-Errors/05-013-warning-damped.wav","durationMs":402.0,"tags":["warning","error","caution","buzz"]},{"id":"05-014","slug":"warning-low","name":"Warning Low","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-014-warning-low.ogg","wav":"05-Errors/05-014-warning-low.wav","durationMs":462.0,"tags":["warning","error","caution","buzz"]},{"id":"05-015","slug":"warning-mid","name":"Warning Mid","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-015-warning-mid.ogg","wav":"05-Errors/05-015-warning-mid.wav","durationMs":382.0,"tags":["warning","error","caution","buzz"]},{"id":"05-016","slug":"caution-tone","name":"Caution Tone","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-016-caution-tone.ogg","wav":"05-Errors/05-016-caution-tone.wav","durationMs":442.0,"tags":["warning","error","caution","buzz"]},{"id":"05-017","slug":"alert-buzz-soft","name":"Alert Buzz Soft","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-017-alert-buzz-soft.ogg","wav":"05-Errors/05-017-alert-buzz-soft.wav","durationMs":362.0,"tags":["warning","error","caution","buzz"]},{"id":"05-018","slug":"warning-fm","name":"Warning FM","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-018-warning-fm.ogg","wav":"05-Errors/05-018-warning-fm.wav","durationMs":482.0,"tags":["warning","error","caution","buzz"]},{"id":"05-019","slug":"connection-lost","name":"Connection Lost","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-019-connection-lost.ogg","wav":"05-Errors/05-019-connection-lost.wav","durationMs":802.0,"tags":["error","offline","network","lost"]},{"id":"05-020","slug":"offline-signal","name":"Offline Signal","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-020-offline-signal.ogg","wav":"05-Errors/05-020-offline-signal.wav","durationMs":702.0,"tags":["error","offline","network","lost"]},{"id":"05-021","slug":"disconnected","name":"Disconnected","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-021-disconnected.ogg","wav":"05-Errors/05-021-disconnected.wav","durationMs":902.0,"tags":["error","offline","network","lost"]},{"id":"05-022","slug":"network-drop","name":"Network Drop","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-022-network-drop.ogg","wav":"05-Errors/05-022-network-drop.wav","durationMs":752.0,"tags":["error","offline","network","lost"]},{"id":"05-023","slug":"signal-lost","name":"Signal Lost","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-023-signal-lost.ogg","wav":"05-Errors/05-023-signal-lost.wav","durationMs":652.0,"tags":["error","offline","network","lost"]},{"id":"05-024","slug":"trash-delete","name":"Trash Delete","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-024-trash-delete.ogg","wav":"05-Errors/05-024-trash-delete.wav","durationMs":302.0,"tags":["delete","trash","item","error"]},{"id":"05-025","slug":"item-deleted","name":"Item Deleted","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-025-item-deleted.ogg","wav":"05-Errors/05-025-item-deleted.wav","durationMs":262.0,"tags":["delete","item","removed","error"]},{"id":"05-026","slug":"delete-confirm","name":"Delete Confirm","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-026-delete-confirm.ogg","wav":"05-Errors/05-026-delete-confirm.wav","durationMs":362.0,"tags":["delete","confirm","error"]},{"id":"05-027","slug":"restore-undo","name":"Restore Undo","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-027-restore-undo.ogg","wav":"05-Errors/05-027-restore-undo.wav","durationMs":422.0,"tags":["undo","restore","riser","recover"]},{"id":"05-028","slug":"undo-soft","name":"Undo Soft","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-028-undo-soft.ogg","wav":"05-Errors/05-028-undo-soft.wav","durationMs":202.0,"tags":["undo","back","bubble","soft"]},{"id":"05-029","slug":"redo-soft","name":"Redo Soft","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-029-redo-soft.ogg","wav":"05-Errors/05-029-redo-soft.wav","durationMs":182.0,"tags":["redo","forward","bubble","soft"]},{"id":"05-030","slug":"item-restored","name":"Item Restored","category":"Errors, Warnings & Undo","folder":"05-Errors","ogg":"05-Errors/05-030-item-restored.ogg","wav":"05-Errors/05-030-item-restored.wav","durationMs":342.0,"tags":["restore","item","recover","ping"]},{"id":"06-001","slug":"swipe-left","name":"Swipe Left","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-001-swipe-left.ogg","wav":"06-Transitions/06-001-swipe-left.wav","durationMs":282.0,"tags":["transition","swipe","navigation","motion"]},{"id":"06-002","slug":"swipe-right","name":"Swipe Right","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-002-swipe-right.ogg","wav":"06-Transitions/06-002-swipe-right.wav","durationMs":282.0,"tags":["transition","swipe","navigation","motion"]},{"id":"06-003","slug":"swipe-up","name":"Swipe Up","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-003-swipe-up.ogg","wav":"06-Transitions/06-003-swipe-up.wav","durationMs":322.0,"tags":["transition","swipe","navigation","motion"]},{"id":"06-004","slug":"tab-switch","name":"Tab Switch","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-004-tab-switch.ogg","wav":"06-Transitions/06-004-tab-switch.wav","durationMs":242.0,"tags":["transition","swipe","navigation","motion"]},{"id":"06-005","slug":"carousel-next","name":"Carousel Next","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-005-carousel-next.ogg","wav":"06-Transitions/06-005-carousel-next.wav","durationMs":362.0,"tags":["transition","swipe","navigation","motion"]},{"id":"06-006","slug":"carousel-prev","name":"Carousel Prev","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-006-carousel-prev.ogg","wav":"06-Transitions/06-006-carousel-prev.wav","durationMs":362.0,"tags":["transition","swipe","navigation","motion"]},{"id":"06-007","slug":"drawer-swipe","name":"Drawer Swipe","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-007-drawer-swipe.ogg","wav":"06-Transitions/06-007-drawer-swipe.wav","durationMs":422.0,"tags":["transition","swipe","navigation","motion"]},{"id":"06-008","slug":"modal-open","name":"Modal Open","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-008-modal-open.ogg","wav":"06-Transitions/06-008-modal-open.wav","durationMs":302.0,"tags":["transition","modal","dialog","ui"]},{"id":"06-009","slug":"modal-close","name":"Modal Close","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-009-modal-close.ogg","wav":"06-Transitions/06-009-modal-close.wav","durationMs":262.0,"tags":["transition","modal","dialog","ui"]},{"id":"06-010","slug":"dialog-appear","name":"Dialog Appear","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-010-dialog-appear.ogg","wav":"06-Transitions/06-010-dialog-appear.wav","durationMs":262.0,"tags":["transition","modal","dialog","ui"]},{"id":"06-011","slug":"dialog-dismiss","name":"Dialog Dismiss","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-011-dialog-dismiss.ogg","wav":"06-Transitions/06-011-dialog-dismiss.wav","durationMs":242.0,"tags":["transition","modal","dialog","ui"]},{"id":"06-012","slug":"toast-in","name":"Toast In","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-012-toast-in.ogg","wav":"06-Transitions/06-012-toast-in.wav","durationMs":202.0,"tags":["transition","modal","dialog","ui"]},{"id":"06-013","slug":"toast-out","name":"Toast Out","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-013-toast-out.ogg","wav":"06-Transitions/06-013-toast-out.wav","durationMs":182.0,"tags":["transition","modal","dialog","ui"]},{"id":"06-014","slug":"page-turn-soft","name":"Page Turn Soft","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-014-page-turn-soft.ogg","wav":"06-Transitions/06-014-page-turn-soft.wav","durationMs":382.0,"tags":["transition","page","paper","riffle"]},{"id":"06-015","slug":"page-turn-quick","name":"Page Turn Quick","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-015-page-turn-quick.ogg","wav":"06-Transitions/06-015-page-turn-quick.wav","durationMs":282.0,"tags":["transition","page","paper","riffle"]},{"id":"06-016","slug":"card-riffle","name":"Card Riffle","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-016-card-riffle.ogg","wav":"06-Transitions/06-016-card-riffle.wav","durationMs":442.0,"tags":["transition","page","paper","riffle"]},{"id":"06-017","slug":"book-flip","name":"Book Flip","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-017-book-flip.ogg","wav":"06-Transitions/06-017-book-flip.wav","durationMs":402.0,"tags":["transition","page","paper","riffle"]},{"id":"06-018","slug":"deck-shuffle","name":"Deck Shuffle","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-018-deck-shuffle.ogg","wav":"06-Transitions/06-018-deck-shuffle.wav","durationMs":522.0,"tags":["transition","page","paper","riffle"]},{"id":"06-019","slug":"message-send","name":"Message Send","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-019-message-send.ogg","wav":"06-Transitions/06-019-message-send.wav","durationMs":342.0,"tags":["transition","message","send","whoosh"]},{"id":"06-020","slug":"message-arrive","name":"Message Arrive","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-020-message-arrive.ogg","wav":"06-Transitions/06-020-message-arrive.wav","durationMs":302.0,"tags":["transition","message","send","whoosh"]},{"id":"06-021","slug":"chat-send-whoosh","name":"Chat Send Whoosh","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-021-chat-send-whoosh.ogg","wav":"06-Transitions/06-021-chat-send-whoosh.wav","durationMs":282.0,"tags":["transition","message","send","whoosh"]},{"id":"06-022","slug":"email-whoosh","name":"Email Whoosh","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-022-email-whoosh.ogg","wav":"06-Transitions/06-022-email-whoosh.wav","durationMs":382.0,"tags":["transition","message","send","whoosh"]},{"id":"06-023","slug":"dm-send","name":"DM Send","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-023-dm-send.ogg","wav":"06-Transitions/06-023-dm-send.wav","durationMs":262.0,"tags":["transition","message","send","whoosh"]},{"id":"06-024","slug":"notification-slide","name":"Notification Slide","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-024-notification-slide.ogg","wav":"06-Transitions/06-024-notification-slide.wav","durationMs":322.0,"tags":["transition","message","send","whoosh"]},{"id":"06-025","slug":"pull-refresh-start","name":"Pull Refresh Start","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-025-pull-refresh-start.ogg","wav":"06-Transitions/06-025-pull-refresh-start.wav","durationMs":162.0,"tags":["transition","scroll","pull","tick","ui"]},{"id":"06-026","slug":"pull-release","name":"Pull Release","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-026-pull-release.ogg","wav":"06-Transitions/06-026-pull-release.wav","durationMs":202.0,"tags":["transition","scroll","pull","tick","ui"]},{"id":"06-027","slug":"refresh-tick","name":"Refresh Tick","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-027-refresh-tick.ogg","wav":"06-Transitions/06-027-refresh-tick.wav","durationMs":102.0,"tags":["transition","scroll","pull","tick","ui"]},{"id":"06-028","slug":"scroll-end-tick","name":"Scroll End Tick","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-028-scroll-end-tick.ogg","wav":"06-Transitions/06-028-scroll-end-tick.wav","durationMs":92.0,"tags":["transition","scroll","pull","tick","ui"]},{"id":"06-029","slug":"snap-tick","name":"Snap Tick","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-029-snap-tick.ogg","wav":"06-Transitions/06-029-snap-tick.wav","durationMs":82.0,"tags":["transition","scroll","pull","tick","ui"]},{"id":"06-030","slug":"pagination-tick","name":"Pagination Tick","category":"Transitions & Navigation","folder":"06-Transitions","ogg":"06-Transitions/06-030-pagination-tick.ogg","wav":"06-Transitions/06-030-pagination-tick.wav","durationMs":102.0,"tags":["transition","scroll","pull","tick","ui"]},{"id":"07-001","slug":"spark-ai","name":"Spark AI","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-001-spark-ai.ogg","wav":"07-AI-Tech/07-001-spark-ai.wav","durationMs":322.0,"tags":["ai","spark","magic","shimmer","tech"]},{"id":"07-002","slug":"spark-cluster","name":"Spark Cluster","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-002-spark-cluster.ogg","wav":"07-AI-Tech/07-002-spark-cluster.wav","durationMs":402.0,"tags":["ai","spark","magic","shimmer","tech"]},{"id":"07-003","slug":"spark-fizz","name":"Spark Fizz","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-003-spark-fizz.ogg","wav":"07-AI-Tech/07-003-spark-fizz.wav","durationMs":262.0,"tags":["ai","spark","magic","shimmer","tech"]},{"id":"07-004","slug":"spark-burst","name":"Spark Burst","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-004-spark-burst.ogg","wav":"07-AI-Tech/07-004-spark-burst.wav","durationMs":362.0,"tags":["ai","spark","magic","shimmer","tech"]},{"id":"07-005","slug":"spark-tick","name":"Spark Tick","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-005-spark-tick.ogg","wav":"07-AI-Tech/07-005-spark-tick.wav","durationMs":222.0,"tags":["ai","spark","magic","shimmer","tech"]},{"id":"07-006","slug":"token-stream-a","name":"Token Stream A","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-006-token-stream-a.ogg","wav":"07-AI-Tech/07-006-token-stream-a.wav","durationMs":502.0,"tags":["ai","token","generate","typing","data"]},{"id":"07-007","slug":"token-stream-b","name":"Token Stream B","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-007-token-stream-b.ogg","wav":"07-AI-Tech/07-007-token-stream-b.wav","durationMs":602.0,"tags":["ai","token","generate","typing","data"]},{"id":"07-008","slug":"token-burst","name":"Token Burst","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-008-token-burst.ogg","wav":"07-AI-Tech/07-008-token-burst.wav","durationMs":302.0,"tags":["ai","token","generate","typing","data"]},{"id":"07-009","slug":"token-typing","name":"Token Typing","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-009-token-typing.ogg","wav":"07-AI-Tech/07-009-token-typing.wav","durationMs":422.0,"tags":["ai","token","generate","typing","data"]},{"id":"07-010","slug":"token-done","name":"Token Done","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-010-token-done.ogg","wav":"07-AI-Tech/07-010-token-done.wav","durationMs":302.0,"tags":["ai","token","generate","typing","data"]},{"id":"07-011","slug":"neural-ping","name":"Neural Ping","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-011-neural-ping.ogg","wav":"07-AI-Tech/07-011-neural-ping.wav","durationMs":342.0,"tags":["ai","neural","ping","system"]},{"id":"07-012","slug":"neural-blip","name":"Neural Blip","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-012-neural-blip.ogg","wav":"07-AI-Tech/07-012-neural-blip.wav","durationMs":242.0,"tags":["ai","neural","ping","system"]},{"id":"07-013","slug":"neural-sync","name":"Neural Sync","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-013-neural-sync.ogg","wav":"07-AI-Tech/07-013-neural-sync.wav","durationMs":422.0,"tags":["ai","neural","ping","system"]},{"id":"07-014","slug":"neural-note","name":"Neural Note","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-014-neural-note.ogg","wav":"07-AI-Tech/07-014-neural-note.wav","durationMs":382.0,"tags":["ai","neural","ping","system"]},{"id":"07-015","slug":"neural-pulse","name":"Neural Pulse","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-015-neural-pulse.ogg","wav":"07-AI-Tech/07-015-neural-pulse.wav","durationMs":302.0,"tags":["ai","neural","ping","system"]},{"id":"07-016","slug":"search-match","name":"Search Match","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-016-search-match.ogg","wav":"07-AI-Tech/07-016-search-match.wav","durationMs":282.0,"tags":["ai","search","match","result","lock"]},{"id":"07-017","slug":"search-lock","name":"Search Lock","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-017-search-lock.ogg","wav":"07-AI-Tech/07-017-search-lock.wav","durationMs":302.0,"tags":["ai","search","match","result","lock"]},{"id":"07-018","slug":"result-found","name":"Result Found","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-018-result-found.ogg","wav":"07-AI-Tech/07-018-result-found.wav","durationMs":322.0,"tags":["ai","search","match","result","lock"]},{"id":"07-019","slug":"query-hit","name":"Query Hit","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-019-query-hit.ogg","wav":"07-AI-Tech/07-019-query-hit.wav","durationMs":262.0,"tags":["ai","search","match","result","lock"]},{"id":"07-020","slug":"filter-applied","name":"Filter Applied","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-020-filter-applied.ogg","wav":"07-AI-Tech/07-020-filter-applied.wav","durationMs":282.0,"tags":["ai","search","match","result","lock"]},{"id":"07-021","slug":"terminal-run","name":"Terminal Run","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-021-terminal-run.ogg","wav":"07-AI-Tech/07-021-terminal-run.wav","durationMs":352.0,"tags":["ai","terminal","code","build","exec"]},{"id":"07-022","slug":"terminal-commit","name":"Terminal Commit","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-022-terminal-commit.ogg","wav":"07-AI-Tech/07-022-terminal-commit.wav","durationMs":422.0,"tags":["ai","terminal","code","build","exec"]},{"id":"07-023","slug":"command-exec","name":"Command Exec","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-023-command-exec.ogg","wav":"07-AI-Tech/07-023-command-exec.wav","durationMs":302.0,"tags":["ai","terminal","code","build","exec"]},{"id":"07-024","slug":"build-done","name":"Build Done","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-024-build-done.ogg","wav":"07-AI-Tech/07-024-build-done.wav","durationMs":382.0,"tags":["ai","terminal","code","build","exec"]},{"id":"07-025","slug":"script-start","name":"Script Start","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-025-script-start.ogg","wav":"07-AI-Tech/07-025-script-start.wav","durationMs":262.0,"tags":["ai","terminal","code","build","exec"]},{"id":"07-026","slug":"bio-scan","name":"Bio Scan","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-026-bio-scan.ogg","wav":"07-AI-Tech/07-026-bio-scan.wav","durationMs":602.0,"tags":["ai","biometric","scan","security"]},{"id":"07-027","slug":"fingerprint-scan","name":"Fingerprint Scan","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-027-fingerprint-scan.ogg","wav":"07-AI-Tech/07-027-fingerprint-scan.wav","durationMs":542.0,"tags":["ai","biometric","scan","security"]},{"id":"07-028","slug":"face-id-scan","name":"Face ID Scan","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-028-face-id-scan.ogg","wav":"07-AI-Tech/07-028-face-id-scan.wav","durationMs":482.0,"tags":["ai","biometric","scan","security"]},{"id":"07-029","slug":"iris-scan","name":"Iris Scan","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-029-iris-scan.ogg","wav":"07-AI-Tech/07-029-iris-scan.wav","durationMs":662.0,"tags":["ai","biometric","scan","security"]},{"id":"07-030","slug":"system-probe","name":"System Probe","category":"AI, Tech & Data","folder":"07-AI-Tech","ogg":"07-AI-Tech/07-030-system-probe.ogg","wav":"07-AI-Tech/07-030-system-probe.wav","durationMs":722.0,"tags":["ai","biometric","scan","security"]},{"id":"08-001","slug":"coin-pickup","name":"Coin Pickup","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-001-coin-pickup.ogg","wav":"08-Game/08-001-coin-pickup.wav","durationMs":402.0,"tags":["game","coin","pickup","reward"]},{"id":"08-002","slug":"coin-double","name":"Coin Double","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-002-coin-double.ogg","wav":"08-Game/08-002-coin-double.wav","durationMs":462.0,"tags":["game","coin","pickup","reward"]},{"id":"08-003","slug":"coin-heavy","name":"Coin Heavy","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-003-coin-heavy.ogg","wav":"08-Game/08-003-coin-heavy.wav","durationMs":522.0,"tags":["game","coin","pickup","reward"]},{"id":"08-004","slug":"coin-gold","name":"Coin Gold","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-004-coin-gold.ogg","wav":"08-Game/08-004-coin-gold.wav","durationMs":442.0,"tags":["game","coin","pickup","reward"]},{"id":"08-005","slug":"coin-tiny","name":"Coin Tiny","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-005-coin-tiny.ogg","wav":"08-Game/08-005-coin-tiny.wav","durationMs":262.0,"tags":["game","coin","pickup","reward"]},{"id":"08-006","slug":"coin-jackpot","name":"Coin Jackpot","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-006-coin-jackpot.ogg","wav":"08-Game/08-006-coin-jackpot.wav","durationMs":602.0,"tags":["game","coin","pickup","reward"]},{"id":"08-007","slug":"hover-soft","name":"Hover Soft","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-007-hover-soft.ogg","wav":"08-Game/08-007-hover-soft.wav","durationMs":47.0,"tags":["game","hover","cursor","ui"]},{"id":"08-008","slug":"hover-crisp","name":"Hover Crisp","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-008-hover-crisp.ogg","wav":"08-Game/08-008-hover-crisp.wav","durationMs":42.0,"tags":["game","hover","cursor","ui"]},{"id":"08-009","slug":"hover-glide-up","name":"Hover Glide Up","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-009-hover-glide-up.ogg","wav":"08-Game/08-009-hover-glide-up.wav","durationMs":62.0,"tags":["game","hover","cursor","ui"]},{"id":"08-010","slug":"hover-glide-down","name":"Hover Glide Down","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-010-hover-glide-down.ogg","wav":"08-Game/08-010-hover-glide-down.wav","durationMs":62.0,"tags":["game","hover","cursor","ui"]},{"id":"08-011","slug":"hover-select","name":"Hover Select","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-011-hover-select.ogg","wav":"08-Game/08-011-hover-select.wav","durationMs":57.0,"tags":["game","hover","cursor","ui"]},{"id":"08-012","slug":"item-equip","name":"Item Equip","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-012-item-equip.ogg","wav":"08-Game/08-012-item-equip.wav","durationMs":182.0,"tags":["game","item","inventory","pickup"]},{"id":"08-013","slug":"item-pickup","name":"Item Pickup","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-013-item-pickup.ogg","wav":"08-Game/08-013-item-pickup.wav","durationMs":152.0,"tags":["game","item","inventory","pickup"]},{"id":"08-014","slug":"slot-snap","name":"Slot Snap","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-014-slot-snap.ogg","wav":"08-Game/08-014-slot-snap.wav","durationMs":192.0,"tags":["game","item","inventory","pickup"]},{"id":"08-015","slug":"ammo-pickup","name":"Ammo Pickup","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-015-ammo-pickup.ogg","wav":"08-Game/08-015-ammo-pickup.wav","durationMs":132.0,"tags":["game","item","inventory","pickup"]},{"id":"08-016","slug":"key-pickup","name":"Key Pickup","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-016-key-pickup.ogg","wav":"08-Game/08-016-key-pickup.wav","durationMs":162.0,"tags":["game","item","inventory","pickup"]},{"id":"08-017","slug":"count-3","name":"Count 3","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-017-count-3.ogg","wav":"08-Game/08-017-count-3.wav","durationMs":222.0,"tags":["game","countdown","timer","go"]},{"id":"08-018","slug":"count-2","name":"Count 2","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-018-count-2.ogg","wav":"08-Game/08-018-count-2.wav","durationMs":222.0,"tags":["game","countdown","timer","go"]},{"id":"08-019","slug":"count-1","name":"Count 1","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-019-count-1.ogg","wav":"08-Game/08-019-count-1.wav","durationMs":222.0,"tags":["game","countdown","timer","go"]},{"id":"08-020","slug":"count-go","name":"Count Go","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-020-count-go.ogg","wav":"08-Game/08-020-count-go.wav","durationMs":402.0,"tags":["game","countdown","timer","go"]},{"id":"08-021","slug":"reward-sparkle","name":"Reward Sparkle","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-021-reward-sparkle.ogg","wav":"08-Game/08-021-reward-sparkle.wav","durationMs":622.0,"tags":["game","sparkle","reward","collect"]},{"id":"08-022","slug":"star-collect","name":"Star Collect","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-022-star-collect.ogg","wav":"08-Game/08-022-star-collect.wav","durationMs":522.0,"tags":["game","sparkle","reward","collect"]},{"id":"08-023","slug":"gem-collect","name":"Gem Collect","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-023-gem-collect.ogg","wav":"08-Game/08-023-gem-collect.wav","durationMs":562.0,"tags":["game","sparkle","reward","collect"]},{"id":"08-024","slug":"xp-gain","name":"XP Gain","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-024-xp-gain.ogg","wav":"08-Game/08-024-xp-gain.wav","durationMs":462.0,"tags":["game","sparkle","reward","collect"]},{"id":"08-025","slug":"combo-sparkle","name":"Combo Sparkle","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-025-combo-sparkle.ogg","wav":"08-Game/08-025-combo-sparkle.wav","durationMs":582.0,"tags":["game","sparkle","reward","collect"]},{"id":"08-026","slug":"power-up","name":"Power Up","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-026-power-up.ogg","wav":"08-Game/08-026-power-up.wav","durationMs":802.0,"tags":["game","power-up","boost","energy"]},{"id":"08-027","slug":"shield-up","name":"Shield Up","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-027-shield-up.ogg","wav":"08-Game/08-027-shield-up.wav","durationMs":752.0,"tags":["game","shield","defense","riser"]},{"id":"08-028","slug":"combo-hit","name":"Combo Hit","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-028-combo-hit.ogg","wav":"08-Game/08-028-combo-hit.wav","durationMs":342.0,"tags":["game","combo","hit","score"]},{"id":"08-029","slug":"quest-complete","name":"Quest Complete","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-029-quest-complete.ogg","wav":"08-Game/08-029-quest-complete.wav","durationMs":1202.0,"tags":["game","quest","complete","chord"]},{"id":"08-030","slug":"bonus-round","name":"Bonus Round","category":"Game & Gamification","folder":"08-Game","ogg":"08-Game/08-030-bonus-round.ogg","wav":"08-Game/08-030-bonus-round.wav","durationMs":1252.0,"tags":["game","bonus","arp","reward"]}]};/*END_SONIC_DATA*/
+const OGG_BASE = "./02-Web-OGG/";
+const WAV_BASE = "./01-WAV-Studio-48kHz-24bit/";
+
+const SOUNDS = DATA.sounds;
+const CATEGORIES = DATA.categories;
+const SOUND_BY_ID = new Map(SOUNDS.map((sound) => [sound.id, sound]));
+const IS_FILE_PROTOCOL = window.location.protocol === "file:";
+
+const state = {
+  rate: 1,
+  volume: 0.85,
+  muted: false,
+  lastId: null,
+  currentId: null,
+  category: "all",
+  query: ""
+};
+
+const buffers = new Map();
+const pending = new Map();
+const cardEls = new Map();
+const localFiles = new Map();
+let ctx = null;
+let master = null;
+let analyser = null;
+let activeSource = null;
+let playToken = 0;
+let isPlaying = false;
+let freqData = null;
+let timeData = null;
+let toastTimer = 0;
+
+const BARS = 52;
+
+const $ = (selector) => document.querySelector(selector);
+const els = {
+  grid: $("#grid"),
+  filters: $("#filters"),
+  search: $("#search"),
+  results: $("#results"),
+  empty: $("#empty"),
+  vizCanvas: $("#vizCanvas"),
+  vizId: $("#vizId"),
+  vizName: $("#vizName"),
+  vizCat: $("#vizCat"),
+  vizDur: $("#vizDur"),
+  vizState: $("#vizState"),
+  vizRate: $("#vizRate"),
+  rate: $("#rate"),
+  rateVal: $("#rateVal"),
+  rateReset: $("#rateReset"),
+  volume: $("#volume"),
+  volVal: $("#volVal"),
+  mute: $("#muteBtn"),
+  toast: $("#toast"),
+  folderPicker: $("#folderPicker"),
+  folderBtn: $("#folderBtn"),
+  folderStatus: $("#folderStatus"),
+  offlineBanner: $("#offlineBanner")
+};
+
+const fmtMs = (value) => Math.round(value) + " ms";
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  "\"": "&quot;",
+  "'": "&#39;"
+}[character]));
+const padRate = (value) => value.toFixed(2) + "\u00d7";
+
+
+function initAudio() {
+  if (ctx) return ctx;
+  const Ctor = window.AudioContext || window.webkitAudioContext;
+  if (!Ctor) {
+    toast("Web Audio is not supported in this browser", "error");
+    return null;
+  }
+  ctx = new Ctor();
+  master = ctx.createGain();
+  master.gain.value = state.muted ? 0 : state.volume;
+  analyser = ctx.createAnalyser();
+  analyser.fftSize = 256;
+  analyser.smoothingTimeConstant = 0.82;
+  master.connect(analyser);
+  analyser.connect(ctx.destination);
+  freqData = new Uint8Array(analyser.frequencyBinCount);
+  timeData = new Uint8Array(analyser.fftSize);
+  return ctx;
+}
+
+function applyGain() {
+  if (!master || !ctx) return;
+  const target = state.muted ? 0 : state.volume;
+  master.gain.setTargetAtTime(target, ctx.currentTime, 0.015);
+}
+
+function baseName(relativePath) {
+  return relativePath.split("/").pop().toLowerCase();
+}
+
+function pickLocal(sound) {
+  if (!localFiles.size) return null;
+  return localFiles.get(baseName(sound.ogg)) || localFiles.get(baseName(sound.wav)) || null;
+}
+
+async function fetchArrayBuffer(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+  return response.arrayBuffer();
+}
+
+function decodeArrayBuffer(data) {
+  return new Promise((resolve, reject) => {
+    const maybePromise = ctx.decodeAudioData(data, resolve, reject);
+    if (maybePromise && typeof maybePromise.then === "function") {
+      maybePromise.then(resolve, reject);
+    }
+  });
+}
+
+function getBuffer(sound) {
+  if (buffers.has(sound.id)) {
+    return Promise.resolve(buffers.get(sound.id));
+  }
+  if (pending.has(sound.id)) {
+    return pending.get(sound.id);
+  }
+  const task = (async () => {
+    let data = null;
+    const local = pickLocal(sound);
+    if (local) {
+      data = await local.arrayBuffer();
+    }
+    if (!data) {
+      if (IS_FILE_PROTOCOL) {
+        const offlineError = new Error("Local audio files are not loaded yet");
+        offlineError.code = "OFFLINE_NO_FILES";
+        throw offlineError;
+      }
+      try {
+        data = await fetchArrayBuffer(OGG_BASE + sound.ogg);
+      } catch (primaryError) {
+        data = await fetchArrayBuffer(WAV_BASE + sound.wav);
+      }
+    }
+    if (!data || !data.byteLength) {
+      throw new Error("Empty audio payload");
+    }
+    const buffer = await decodeArrayBuffer(data.slice(0));
+    buffers.set(sound.id, buffer);
+    return buffer;
+  })();
+  pending.set(sound.id, task);
+  return task.finally(() => {
+    pending.delete(sound.id);
+  });
+}
+
+function clearPlayingCards() {
+  cardEls.forEach((card) => card.classList.remove("playing"));
+}
+
+function stopActive() {
+  if (activeSource) {
+    try {
+      activeSource.onended = null;
+      activeSource.stop();
+    } catch (error) {
+      /* already stopped */
+    }
+    try {
+      activeSource.disconnect();
+    } catch (error) {
+      /* already disconnected */
+    }
+    activeSource = null;
+  }
+  isPlaying = false;
+}
+
+async function play(id) {
+  const sound = SOUND_BY_ID.get(id);
+  if (!sound) return;
+  if (!initAudio()) return;
+  try {
+    await ctx.resume();
+  } catch (error) {
+    /* older Safari resolves on gesture anyway */
+  }
+
+  const token = ++playToken;
+  stopActive();
+  clearPlayingCards();
+  state.lastId = id;
+  state.currentId = id;
+  setViz(sound, "Loading");
+  const card = cardEls.get(id);
+  if (card) card.classList.add("playing");
+
+  try {
+    const buffer = await getBuffer(sound);
+    if (token !== playToken) return;
+
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.playbackRate.value = state.rate;
+    source.connect(master);
+    source.onended = () => {
+      if (token !== playToken) return;
+      activeSource = null;
+      isPlaying = false;
+      setViz(sound, "Ready");
+      if (card) card.classList.remove("playing");
+    };
+    source.start(0);
+    activeSource = source;
+    isPlaying = true;
+    setViz(sound, "Playing");
+  } catch (error) {
+    if (token !== playToken) return;
+    isPlaying = false;
+    if (card) card.classList.remove("playing");
+    setViz(sound, "Ready");
+    if (error && error.code === "OFFLINE_NO_FILES") {
+      setVizState("Offline");
+      toast("Offline mode: choose your dist folder to load audio", "error");
+      if (els.offlineBanner) {
+        els.offlineBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    } else {
+      toast("Could not load " + sound.id + (error && error.message ? " \u2014 " + error.message : ""), "error");
+    }
+    console.error(error);
+  }
+}
+
+function replayLast() {
+  if (state.lastId) {
+    play(state.lastId);
+    return;
+  }
+  if (SOUNDS.length) play(SOUNDS[0].id);
+}
+
+
+let gfx = null;
+let vizW = 0;
+let vizH = 0;
+let vizDpr = 1;
+let smoothBars = new Float32Array(BARS);
+
+function sizeCanvas() {
+  const canvas = els.vizCanvas;
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  vizDpr = Math.min(window.devicePixelRatio || 1, 2);
+  const width = Math.round(rect.width);
+  const height = Math.round(rect.height);
+  if (width === vizW && height === vizH && canvas.width) return;
+  vizW = width;
+  vizH = height;
+  canvas.width = Math.round(width * vizDpr);
+  canvas.height = Math.round(height * vizDpr);
+  gfx = canvas.getContext("2d");
+  if (gfx) gfx.setTransform(vizDpr, 0, 0, vizDpr, 0, 0);
+  smoothBars = new Float32Array(BARS);
+}
+
+function computeBars(data) {
+  const out = new Float32Array(BARS);
+  const bins = data.length;
+  for (let i = 0; i < BARS; i += 1) {
+    const from = Math.floor(Math.pow(i / BARS, 1.55) * (bins - 6)) + 1;
+    const to = Math.max(from + 1, Math.floor(Math.pow((i + 1) / BARS, 1.55) * (bins - 6)) + 2);
+    let peak = 0;
+    for (let bin = from; bin < to && bin < bins; bin += 1) {
+      if (data[bin] > peak) peak = data[bin];
+    }
+    out[i] = Math.min(1, Math.pow(peak / 255, 0.85) * 1.12);
+  }
+  return out;
+}
+
+function roundRect(g, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  g.beginPath();
+  g.moveTo(x + radius, y);
+  g.lineTo(x + w - radius, y);
+  g.quadraticCurveTo(x + w, y, x + w, y + radius);
+  g.lineTo(x + w, y + h - radius);
+  g.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+  g.lineTo(x + radius, y + h);
+  g.quadraticCurveTo(x, y + h, x, y + h - radius);
+  g.lineTo(x, y + radius);
+  g.quadraticCurveTo(x, y, x + radius, y);
+  g.closePath();
+}
+
+function drawVisualizer(now) {
+  window.requestAnimationFrame(drawVisualizer);
+  if (!gfx || !vizW || !vizH) return;
+
+  const width = vizW;
+  const height = vizH;
+  const paddingX = 18;
+  const span = Math.max(1, width - paddingX * 2);
+  const waveTop = height * 0.30;
+  const waveAmp = Math.max(9, height * 0.095);
+  const baseline = height - 42;
+  const maxBar = Math.max(16, height * 0.34);
+
+  gfx.clearRect(0, 0, width, height);
+
+  gfx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+  gfx.lineWidth = 1;
+  gfx.beginPath();
+  for (let x = paddingX; x <= width - paddingX; x += 46) {
+    const gridX = Math.round(x) + 0.5;
+    gfx.moveTo(gridX, height * 0.45);
+    gfx.lineTo(gridX, baseline);
+  }
+  gfx.stroke();
+
+  gfx.beginPath();
+  gfx.moveTo(paddingX, baseline + 0.5);
+  gfx.lineTo(width - paddingX, baseline + 0.5);
+  gfx.strokeStyle = "rgba(100, 116, 139, 0.30)";
+  gfx.stroke();
+
+  let bars;
+  let wave = null;
+  if (isPlaying && analyser && freqData && timeData) {
+    analyser.getByteFrequencyData(freqData);
+    analyser.getByteTimeDomainData(timeData);
+    bars = computeBars(freqData);
+    wave = timeData;
+  } else {
+    const t = now / 1000;
+    bars = new Float32Array(BARS);
+    for (let i = 0; i < BARS; i += 1) {
+      const sway = Math.sin(t * 1.15 + i * 0.36) * 0.5 + 0.5;
+      const ripple = Math.sin(t * 0.63 + i * 0.91) * 0.5 + 0.5;
+      bars[i] = 0.06 + sway * 0.10 + ripple * 0.05;
+    }
+  }
+
+  const ease = isPlaying ? 0.30 : 0.14;
+  for (let i = 0; i < BARS; i += 1) {
+    smoothBars[i] += (bars[i] - smoothBars[i]) * ease;
+  }
+
+  const step = span / BARS;
+  const barW = Math.max(2, step * 0.56);
+  const grad = gfx.createLinearGradient(paddingX, 0, width - paddingX, 0);
+  grad.addColorStop(0, "#3B49DF");
+  grad.addColorStop(0.55, "#2F6FEA");
+  grad.addColorStop(1, "#0EA5E9");
+  gfx.fillStyle = grad;
+  gfx.globalAlpha = isPlaying ? 0.95 : 0.55;
+  for (let i = 0; i < BARS; i += 1) {
+    const value = Math.max(0.02, Math.min(1, smoothBars[i]));
+    const barH = Math.max(2, value * maxBar);
+    const x = paddingX + step * i + (step - barW) / 2;
+    roundRect(gfx, x, baseline - barH, barW, barH, barW / 2);
+    gfx.fill();
+  }
+  gfx.globalAlpha = 1;
+
+  const points = 96;
+  gfx.beginPath();
+  for (let p = 0; p <= points; p += 1) {
+    const ratio = p / points;
+    const x = paddingX + ratio * span;
+    let sample;
+    if (wave) {
+      const index = Math.min(wave.length - 1, Math.floor(ratio * (wave.length - 1)));
+      sample = (wave[index] - 128) / 128;
+    } else {
+      sample = Math.sin(now / 520 + ratio * 10.5) * 0.30;
+    }
+    const y = waveTop + sample * waveAmp;
+    if (p === 0) gfx.moveTo(x, y);
+    else gfx.lineTo(x, y);
+  }
+  gfx.save();
+  gfx.lineJoin = "round";
+  gfx.lineWidth = 1.6;
+  gfx.strokeStyle = wave ? "rgba(14, 165, 233, 0.62)" : "rgba(59, 73, 223, 0.26)";
+  if (wave) {
+    gfx.shadowColor = "rgba(14, 165, 233, 0.35)";
+    gfx.shadowBlur = 8;
+  }
+  gfx.stroke();
+  gfx.restore();
+}
+
+function initVisualizer() {
+  if (!els.vizCanvas) return;
+  sizeCanvas();
+  if (typeof window.ResizeObserver === "function") {
+    const observer = new window.ResizeObserver(() => sizeCanvas());
+    observer.observe(els.vizCanvas.parentElement || els.vizCanvas);
+  } else {
+    window.addEventListener("resize", sizeCanvas);
+  }
+  window.requestAnimationFrame(drawVisualizer);
+}
+
+function setVizState(status) {
+  if (!els.vizState) return;
+  els.vizState.textContent = status;
+  els.vizState.classList.toggle("is-live", status === "Playing");
+}
+
+function setViz(sound, status) {
+  if (!els.vizId) return;
+  els.vizId.textContent = sound ? sound.id : "\u2014";
+  els.vizName.textContent = sound ? sound.name : "Pick a sound to begin";
+  els.vizCat.textContent = sound ? sound.category : "Live Web Audio engine";
+  els.vizDur.textContent = sound ? fmtMs(sound.durationMs) : "\u2014 ms";
+  setVizState(status);
+}
+
+
+function toast(message, tone) {
+  if (!els.toast) return;
+  els.toast.textContent = message;
+  els.toast.classList.toggle("is-error", tone === "error");
+  els.toast.classList.add("show");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    els.toast.classList.remove("show");
+  }, 2300);
+}
+
+function filterSounds() {
+  const tokens = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return SOUNDS.filter((sound) => {
+    if (state.category !== "all" && sound.category !== state.category) return false;
+    if (!tokens.length) return true;
+    return tokens.every((token) => sound._search.indexOf(token) !== -1);
+  });
+}
+
+function renderFilters() {
+  if (!els.filters) return;
+  const parts = [
+    '<button type="button" class="filter is-active" data-filter="all" role="tab" aria-selected="true">All <span>' +
+      SOUNDS.length +
+      "</span></button>"
+  ];
+  CATEGORIES.forEach((category) => {
+    parts.push(
+      '<button type="button" class="filter" data-filter="' +
+        escapeHtml(category.title) +
+        '" role="tab" aria-selected="false">' +
+        escapeHtml(category.title) +
+        " <span>" +
+        category.count +
+        "</span></button>"
+    );
+  });
+  els.filters.innerHTML = parts.join("");
+}
+
+function buildCard(sound) {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.dataset.card = sound.id;
+  const categoryIndex = CATEGORIES.findIndex((category) => category.title === sound.category);
+  const colorClass = "cat-" + ((categoryIndex < 0 ? 0 : categoryIndex + 1) % 8);
+
+  const head = document.createElement("div");
+  head.className = "card-head";
+
+  const playButton = document.createElement("button");
+  playButton.type = "button";
+  playButton.className = "play-btn";
+  playButton.dataset.action = "play";
+  playButton.dataset.id = sound.id;
+  playButton.setAttribute("aria-label", "Play " + sound.name);
+  playButton.setAttribute("aria-pressed", "false");
+  playButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>';
+
+  const titleBlock = document.createElement("div");
+  titleBlock.className = "card-title";
+  const title = document.createElement("h3");
+  title.textContent = sound.name;
+  title.title = sound.name;
+  const subtitle = document.createElement("p");
+  const dot = document.createElement("span");
+  dot.className = "cat-dot " + colorClass;
+  dot.setAttribute("aria-hidden", "true");
+  const categoryLabel = document.createElement("span");
+  categoryLabel.textContent = sound.category;
+  subtitle.appendChild(dot);
+  subtitle.appendChild(categoryLabel);
+  titleBlock.appendChild(title);
+  titleBlock.appendChild(subtitle);
+  head.appendChild(playButton);
+  head.appendChild(titleBlock);
+
+  const meta = document.createElement("div");
+  meta.className = "card-meta";
+  const idBadge = document.createElement("span");
+  idBadge.className = "id-badge";
+  idBadge.textContent = sound.id;
+  const duration = document.createElement("span");
+  duration.className = "dur";
+  duration.textContent = fmtMs(sound.durationMs);
+  meta.appendChild(idBadge);
+  meta.appendChild(duration);
+
+  const foot = document.createElement("div");
+  foot.className = "card-foot";
+  const copyButton = document.createElement("button");
+  copyButton.type = "button";
+  copyButton.className = "act";
+  copyButton.dataset.action = "copy";
+  copyButton.dataset.id = sound.id;
+  copyButton.textContent = "Copy Code";
+  copyButton.title = "Copy play('" + sound.id + "')";
+  const wavLink = document.createElement("a");
+  wavLink.className = "act act-wav";
+  wavLink.href = WAV_BASE + sound.wav;
+  wavLink.download = sound.id + "-" + sound.slug + ".wav";
+  wavLink.textContent = "WAV";
+  wavLink.title = "Download 48 kHz / 24-bit master";
+  foot.appendChild(copyButton);
+  foot.appendChild(wavLink);
+
+  card.appendChild(head);
+  card.appendChild(meta);
+  card.appendChild(foot);
+  return card;
+}
+
+
+function renderGrid() {
+  if (!els.grid) return;
+  const list = filterSounds();
+  const fragment = document.createDocumentFragment();
+  cardEls.clear();
+  list.forEach((sound) => {
+    const card = buildCard(sound);
+    cardEls.set(sound.id, card);
+    fragment.appendChild(card);
+  });
+  els.grid.innerHTML = "";
+  els.grid.appendChild(fragment);
+
+  if (state.currentId && cardEls.has(state.currentId)) {
+    cardEls.get(state.currentId).classList.add("playing");
+  }
+  if (els.results) {
+    els.results.textContent = list.length + " of " + SOUNDS.length + " sounds";
+  }
+  if (els.empty) {
+    els.empty.hidden = list.length !== 0;
+  }
+  syncPlayingCards();
+}
+
+function syncPlayingCards() {
+  cardEls.forEach((card, id) => {
+    const playButton = card.querySelector('[data-action="play"]');
+    const active = isPlaying && id === state.currentId;
+    card.classList.toggle("playing", active);
+    if (playButton) playButton.setAttribute("aria-pressed", String(active));
+  });
+}
+
+async function writeClipboard(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (error) {
+    /* fall through to the textarea shim */
+  }
+  try {
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.top = "0";
+    helper.style.left = "0";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    helper.select();
+    const copied = document.execCommand("copy");
+    helper.remove();
+    return copied;
+  } catch (error) {
+    return false;
+  }
+}
+
+async function copyCode(id, button) {
+  const snippet = "play('" + id + "')";
+  const copied = await writeClipboard(snippet);
+  if (!copied) {
+    toast("Copy failed \u2014 select the snippet manually", "error");
+    return;
+  }
+  toast("Copied " + snippet);
+  if (button) {
+    button.textContent = "Copied!";
+    button.classList.add("is-done");
+    window.setTimeout(() => {
+      button.textContent = "Copy Code";
+      button.classList.remove("is-done");
+    }, 1400);
+  }
+}
+
+
+function setRate(value) {
+  state.rate = Math.min(1.5, Math.max(0.75, value));
+  if (els.rate) els.rate.value = String(state.rate);
+  if (els.rateVal) els.rateVal.textContent = padRate(state.rate);
+  if (els.vizRate) els.vizRate.textContent = padRate(state.rate);
+  if (activeSource && ctx) {
+    try {
+      activeSource.playbackRate.setValueAtTime(state.rate, ctx.currentTime);
+    } catch (error) {
+      /* source already finished */
+    }
+  }
+}
+
+function updateMute() {
+  if (els.mute) {
+    els.mute.textContent = state.muted ? "Unmute" : "Mute";
+    els.mute.setAttribute("aria-pressed", String(state.muted));
+    els.mute.classList.toggle("is-active", state.muted);
+    els.mute.title = state.muted ? "Unmute output" : "Mute output";
+  }
+  if (els.volVal) {
+    els.volVal.textContent = state.muted ? "Muted" : Math.round(state.volume * 100) + "%";
+  }
+}
+
+function selectCategory(category, button) {
+  state.category = category;
+  if (els.filters) {
+    Array.prototype.forEach.call(els.filters.children, (child) => {
+      const active = child === button;
+      child.classList.toggle("is-active", active);
+      child.setAttribute("aria-selected", String(active));
+    });
+  }
+  renderGrid();
+}
+
+function wireEvents() {
+  if (els.grid) {
+    els.grid.addEventListener("click", (event) => {
+      const target = event.target;
+      const trigger = target && target.closest ? target.closest("[data-action]") : null;
+      if (!trigger) return;
+      const id = trigger.dataset.id;
+      if (trigger.dataset.action === "play") {
+        play(id);
+      } else if (trigger.dataset.action === "copy") {
+        copyCode(id, trigger);
+      }
+    });
+  }
+
+  if (els.filters) {
+    els.filters.addEventListener("click", (event) => {
+      const target = event.target;
+      const button = target && target.closest ? target.closest(".filter") : null;
+      if (!button) return;
+      selectCategory(button.dataset.filter || "all", button);
+    });
+  }
+
+  if (els.search) {
+    els.search.addEventListener("input", () => {
+      state.query = els.search.value;
+      renderGrid();
+    });
+    els.search.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && els.search.value) {
+        els.search.value = "";
+        state.query = "";
+        renderGrid();
+      }
+    });
+  }
+
+  if (els.rate) {
+    els.rate.addEventListener("input", () => {
+      setRate(parseFloat(els.rate.value));
+    });
+  }
+  if (els.rateReset) {
+    els.rateReset.addEventListener("click", () => {
+      setRate(1);
+      toast("Playback rate reset to 1.00\u00d7");
+    });
+  }
+
+  if (els.volume) {
+    els.volume.addEventListener("input", () => {
+      state.volume = Math.max(0, Math.min(100, parseInt(els.volume.value, 10))) / 100;
+      if (state.muted && state.volume > 0) {
+        state.muted = false;
+      }
+      updateMute();
+      applyGain();
+    });
+  }
+
+  if (els.mute) {
+    els.mute.addEventListener("click", () => {
+      state.muted = !state.muted;
+      updateMute();
+      applyGain();
+      toast(state.muted ? "Master output muted" : "Master output restored");
+    });
+  }
+
+  window.addEventListener("keydown", (event) => {
+    const isSpace = event.code === "Space" || event.key === " ";
+    if (!isSpace || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target;
+    const tag = target && target.tagName ? target.tagName : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (target && target.isContentEditable) return;
+    event.preventDefault();
+    replayLast();
+  });
+}
+
+
+function indexLocalFiles(fileList) {
+  localFiles.clear();
+  let count = 0;
+  for (let index = 0; index < fileList.length; index += 1) {
+    const file = fileList[index];
+    if (!/\.(ogg|wav)$/i.test(file.name)) continue;
+    const base = file.name.toLowerCase();
+    const relative = (file.webkitRelativePath || file.name).replace(/\\/g, "/").toLowerCase();
+    localFiles.set(base, file);
+    localFiles.set(relative, file);
+    const segments = relative.split("/");
+    if (segments.length > 1) {
+      localFiles.set(segments.slice(-2).join("/"), file);
+    }
+    count += 1;
+  }
+  return count;
+}
+
+function initOfflineMode() {
+  if (!els.offlineBanner) return;
+  if (!IS_FILE_PROTOCOL) return;
+  document.body.classList.add("offline");
+  if (!els.folderPicker) return;
+  if (els.folderBtn) {
+    els.folderBtn.addEventListener("click", () => {
+      els.folderPicker.click();
+    });
+  }
+
+  els.folderPicker.addEventListener("change", () => {
+    const files = els.folderPicker.files;
+    if (!files || !files.length) return;
+    const count = indexLocalFiles(files);
+    if (!count) {
+      if (els.folderStatus) els.folderStatus.textContent = "No .ogg / .wav files found";
+      toast("No audio files found in that folder", "error");
+      return;
+    }
+    buffers.clear();
+    pending.clear();
+    if (els.folderStatus) els.folderStatus.textContent = count + " files ready";
+    toast("Offline library ready \u2014 " + count + " files loaded");
+    if (!state.lastId) setViz(null, "Offline ready");
+  });
+}
+
+
+function boot() {
+  SOUNDS.forEach((sound) => {
+    sound._search = [
+      sound.id,
+      sound.name,
+      sound.slug,
+      sound.category,
+      (sound.tags || []).join(" ")
+    ].join(" ").toLowerCase();
+  });
+
+  renderFilters();
+  renderGrid();
+  setRate(1);
+  updateMute();
+  initVisualizer();
+  wireEvents();
+  initOfflineMode();
+  setViz(null, "Ready");
+}
+
+boot();
+
+</script>
+</body>
+</html>
